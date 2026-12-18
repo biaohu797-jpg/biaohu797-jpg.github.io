@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0806" />
+  <title>侧载安全与防坑指南 · IPA Glass</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="../" class="doc-back-btn">← 返回首页</a>
+      <nav class="doc-nav-pills" aria-label="教程切换">
+        <a href="./signing.html" class="doc-nav-pill">自签教程</a>
+        <a href="./troubleshooting.html" class="doc-nav-pill">排障指南</a>
+        <a href="./safety.html" class="doc-nav-pill is-active">安全防坑</a>
+        <a href="../legal.html" class="doc-nav-pill">版权声明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article class="doc-article liquid-surface">
+      <div class="doc-header">
+        <span class="doc-badge">安全提示 · 强烈建议阅读</span>
+        <h1>iOS 侧载安全与防坑指南</h1>
+        <p class="doc-lead">侧载带来更多自由，也伴随着一定风险。安装任何来源自网络搬运的 IPA 前，请务必牢记以下 5 条底线原则。</p>
+      </div>
+
+      <div class="callout callout--danger">
+        <strong>核心风险警示</strong>
+        <p>任何经过第三方二次打包或注入插件的 IPA，理论上都可能读取应用沙盒内的账号凭证与隐私数据。<strong>切勿在非官方来源的修改版软件中登录银行、支付、主力社交账号或主力 Apple ID！</strong></p>
+      </div>
+
+      <section class="doc-section">
+        <h2>安装前 5 条安全检查清单</h2>
+        <ol>
+          <li><strong>优先选择官方开源 Releases：</strong>本站为开源项目单独提供了「GitHub 下载」直链，开源代码公开透明，安全性远高于来路不明的二次修改包。</li>
+          <li><strong>自签使用独立小号 Apple ID：</strong>使用 SideStore / AltStore / Sideloadly 签名时，建议注册一个不绑定银行卡、不存重要 iCloud 数据的免费小号，隔离风险。</li>
+          <li><strong>警惕过度索权与弹窗引导：</strong>若某款普通工具首次打开就要求开启「描述文件配置」「全局 VPN」「辅助功能」或诱导付费加群，请立即卸载。</li>
+          <li><strong>巨魔用户优先「原版 App + 可信插件」：</strong>使用 TrollStore 的用户，尽量从 App Store 下载正版 App 再配合 TrollFools 注入开源插件，减少未知闭源 IPA 风险。</li>
+          <li><strong>拒绝倒卖与付费代下载：</strong>本站及绝大多数开源项目均为完全免费分享，切勿花钱购买所谓「永久内部整合包」或不明来源的廉价共享证书。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section">
+        <h2>本站边界与使用约定</h2>
+        <ul>
+          <li>本站仅整理、索引开源项目及网络公开网盘链接，不对第三方网盘内容作担保，也不提供破解/绕过商业授权的技术支持。</li>
+          <li>所有下载资源仅供个人学习、测试与技术研究，请在下载后 <strong>24 小时内删除</strong>；如软件对您有帮助，请前往 App Store 或开发者官网支持正版。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="doc-footer-links">
+      <a href="./troubleshooting.html">← 上一篇：排障指南</a>
+      <span>·</span>
+      <a href="../legal.html">查看完整版权声明与侵权下架流程 →</a>
+    </footer>
+  </main>
+</body>
+</html>

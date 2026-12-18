@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0806" />
+  <title>关于本站 · 免责声明与版权侵权下架 · IPA Glass</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./guides/guide.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="./" class="doc-back-btn">← 返回首页</a>
+      <nav class="doc-nav-pills" aria-label="文档导航">
+        <a href="./guides/signing.html" class="doc-nav-pill">自签教程</a>
+        <a href="./guides/troubleshooting.html" class="doc-nav-pill">排障指南</a>
+        <a href="./guides/safety.html" class="doc-nav-pill">安全防坑</a>
+        <a href="./legal.html" class="doc-nav-pill is-active">版权与侵权</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article class="doc-article liquid-surface">
+      <div class="doc-header">
+        <span class="doc-badge">声明与合规 · 24 小时侵权响应</span>
+        <h1>免责声明与版权侵权下架通道</h1>
+        <p class="doc-lead">本页明确说明本站的资源来源、公益非营利定位、使用风险边界，以及针对权利人或原作者的快速版权侵权下架流程。</p>
+      </div>
+
+      <div class="callout callout--danger">
+        <strong>版权归属与侵权立即删除承诺（避风港声明）</strong>
+        <p>本站高度尊重软件开发者、开源作者及所有权利人的知识产权。若本站收录或索引的任何软件介绍、图标、网盘分享链接侵犯了您的合法权益，请通过下方联系方式告知，站长将在收到有效通知并核实后的 <strong>24 小时内立即删除</strong>对应条目与全部链接。</p>
+      </div>
+
+      <section class="doc-section">
+        <h2>一、本站性质与资源来源说明</h2>
+        <ul>
+          <li><strong>公益非营利索引：</strong>本站为个人搭建的免费 iOS 侧载技术交流与资源导航站，托管于 GitHub Pages，<strong>不收取任何会员费、下载费或代签费，严禁任何人将本站资源倒卖牟利</strong>。</li>
+          <li><strong>不存储实际文件：</strong>本站仅保存文字介绍与外部跳转链接（GitHub 官方开源 Releases 或第三方公开夸克网盘分享页），服务器本身不上传、不存储任何 IPA 安装包文件。</li>
+          <li><strong>尊重开源署名：</strong>所有开源工具均保留原作者信息并优先提供官方 GitHub 发布页链接，呼吁访客尊重开源协议（MIT / GPL 等），切勿恶意举报或二次倒卖开源作者作品。</li>
+          <li><strong>24 小时测试约定：</strong>访客从外部网盘获取的任何资源仅限个人学习、兼容性研究与临时体验，请务必在下载后 <strong>24 小时内删除</strong>；如您长期需要该软件，请前往 App Store 或开发者官网购买正版。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>二、使用风险免责声明</h2>
+        <ul>
+          <li>由于设备型号、iOS 系统版本及签名方式差异，本站无法保证所索引资源在所有设备上均可正常安装或运行。</li>
+          <li>互联网公开搬运的第三方修改包存在不确定性，访客在下载、签名与安装前应自行评估风险；因使用第三方文件造成的数据丢失、账号封禁或设备异常，本站不承担任何法律与连带责任。</li>
+          <li>本站与 Apple Inc.、夸克网盘及所列应用开发商不存在任何隶属、合作或官方背书关系；文中涉及的商标、名称与图标版权均归其各自所有者享有。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>三、版权侵权投诉与 24 小时下架流程</h2>
+        <p>如果您是相关软件的著作权人、商标权利人或其合法授权代表，认为本站某条内容或外部链接涉嫌侵权，请发送邮件或通过留言板提交以下信息，以便站长快速定位并处理：</p>
+        <ol>
+          <li><strong>涉及的软件名称与具体链接：</strong>告知需下架的应用名称及对应链接地址。</li>
+          <li><strong>权利证明材料：</strong>初步的权属证明（如官方开源仓库链接、开发者账号截图、App Store 页面或授权声明）。</li>
+          <li><strong>明确处理要求与联系方式：</strong>说明需删除的具体内容，并留下回复邮箱，处理完成后站长将第一时间邮件告知结果。</li>
+        </ol>
+
+        <div class="contact-box">
+          <div class="contact-email-line">
+            <div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">版权侵权受理与站长联系邮箱</div>
+              <div id="legalEmail" class="contact-email-val mono">admin@example.com</div>
+            </div>
+            <button id="copyEmailBtn" type="button" class="doc-cta-btn">复制联系邮箱</button>
+          </div>
+          <p style="margin:0;font-size:0.8rem;color:var(--text-secondary);">
+            您也可以直接返回首页打开「<strong>留言板</strong>」，选择「<strong>版权 / 侵权联系</strong>」分类提交删除请求。
+          </p>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>四、隐私与访问统计透明说明</h2>
+        <ul>
+          <li>普通访客浏览本站无需注册或登录，本站不收集任何个人身份信息。</li>
+          <li>您的「我的收藏」和「公告已读状态」仅保存在您自己手机/电脑浏览器的 <code>localStorage</code> 本地存储中。</li>
+          <li>全站访问量与单软件下载次数仅记录匿名聚合计数，用于展示热门资源排序，不包含您的个人身份数据。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="doc-footer-links">
+      <a href="./">返回首页</a>
+      <span>·</span>
+      <a href="./guides/signing.html">自签教程</a>
+      <span>·</span>
+      <a href="./guides/safety.html">安全防坑指南</a>
+    </footer>
+  </main>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const emailEl = document.getElementById("legalEmail");
+      const copyBtn = document.getElementById("copyEmailBtn");
+      const toastBox = document.getElementById("toastContainer");
+      let currentEmail = "admin@example.com";
+
+      function toast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast toast--success";
+        el.innerHTML = '<span class="toast-dot"></span><span>' + msg + "</span>";
+        toastBox.appendChild(el);
+        requestAnimationFrame(() => el.classList.add("is-visible"));
+        setTimeout(() => {
+          el.classList.remove("is-visible");
+          setTimeout(() => el.remove(), 260);
+        }, 2400);
+      }
+
+      fetch("./data/apps.json?t=" + Math.floor(Date.now() / 30000))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && d.site) {
+            if (d.site.title) document.title = "免责声明与版权下架 · " + d.site.title;
+            if (d.site.contactEmail && d.site.contactEmail.trim()) {
+              currentEmail = d.site.contactEmail.trim();
+              emailEl.textContent = currentEmail;
+            }
+          }
+        })
+        .catch(() => {});
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(currentEmail);
+          toast("已复制联系邮箱：" + currentEmail);
+        } catch (_) {
+          toast("请手动长按复制邮箱：" + currentEmail);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

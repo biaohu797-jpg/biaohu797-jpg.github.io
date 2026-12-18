@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0806" />
+  <title>iOS 侧载与自签完全教程 · IPA Glass</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="../" class="doc-back-btn">← 返回首页</a>
+      <nav class="doc-nav-pills" aria-label="教程切换">
+        <a href="./signing.html" class="doc-nav-pill is-active">自签教程</a>
+        <a href="./troubleshooting.html" class="doc-nav-pill">排障指南</a>
+        <a href="./safety.html" class="doc-nav-pill">安全防坑</a>
+        <a href="../legal.html" class="doc-nav-pill">版权声明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article class="doc-article liquid-surface">
+      <div class="doc-header">
+        <span class="doc-badge">教程中心 · 入门必读</span>
+        <h1>iOS 侧载与自签安装完全教程</h1>
+        <p class="doc-lead">全面对比 TrollStore 巨魔、SideStore + LiveContainer、电脑免费自签与个人证书签名 4 种主流方式，帮你根据自己的 iOS 系统版本选择最稳妥的侧载方案。</p>
+      </div>
+
+      <div class="callout">
+        <strong>安装前必看安全提醒</strong>
+        <p>IPA 属于 iOS 可执行安装包，签名工具只负责安装授权，不会替你检测软件内部是否安全。强烈建议准备一个<strong>备用免费 Apple ID 小号</strong>用于自签，切勿在未知修改版中登录主力 Apple ID、微信主号或支付账号。</p>
+      </div>
+
+      <section class="doc-section">
+        <h2>一、四种主流侧载方式对比</h2>
+        <div class="table-wrap">
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>支持系统</th>
+                <th>有效期与数量</th>
+                <th>核心特点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TrollStore 巨魔</strong></td>
+                <td>iOS 14.0 - 17.0<br/>（不含 16.7.x）</td>
+                <td>永久免签 · 无限数量</td>
+                <td>体验天花板，无需续签，支持任意权限扩展</td>
+              </tr>
+              <tr>
+                <td><strong>SideStore + LiveContainer</strong></td>
+                <td>iOS 14.0 及以上<br/>（含最新 iOS）</td>
+                <td>7 天无线续签 · 突破 3 应用上限</td>
+                <td>仅首次需电脑配对，日常手机连 Wi-Fi 一键刷新</td>
+              </tr>
+              <tr>
+                <td><strong>电脑爱思 / Sideloadly</strong></td>
+                <td>全版本通用</td>
+                <td>7 天需连电脑重签 · 最多 3 个</td>
+                <td>上手最简单，插数据线拖入 IPA 即可安装</td>
+              </tr>
+              <tr>
+                <td><strong>Feather + 自购证书</strong></td>
+                <td>iOS 15.0 及以上</td>
+                <td>通常 1 年 · 无限数量</td>
+                <td>手机端直接签名，但需自费购买合规开发者/个人证书</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>二、方式 A：TrollStore 巨魔永久免签（符合版本首选）</h2>
+        <ol>
+          <li>先在「设置 → 通用 → 关于本机」确认系统在 <strong>iOS 14.0 ~ 16.6.1 或 17.0</strong> 区间内。</li>
+          <li>通过 TrollInstallerX 或官方指引完成巨魔安装并注入持久性助手（如「提示」App）。</li>
+          <li>在夸克网盘或 GitHub 下载 IPA 后，点击右上角分享按钮 → 选择「用 TrollStore 打开」即可 1 秒永久安装。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section">
+        <h2>三、方式 B：SideStore + LiveContainer（高版本免费神组合）</h2>
+        <ol>
+          <li>在电脑上下载官网版 <code>iTunes</code> 与 <code>iCloud</code>（Windows 用户请勿用微软商店版，需使用苹果官网 exe 安装包）。</li>
+          <li>使用电脑端 <strong>AltServer</strong> 或 <strong>iLoader</strong>，用备用 Apple ID 将 <code>SideStore.ipa</code> 安装到手机。</li>
+          <li>手机打开「设置 → 通用 → VPN 与设备管理」信任证书，并在「隐私与安全性」最底部开启<strong>开发者模式</strong>。</li>
+          <li>按 SideStore 提示配置本地回环 VPN（如 StosVPN / WireGuard 配置文件），此后每次连 Wi-Fi 打开 SideStore 即可脱机 7 天续签。</li>
+          <li>在 SideStore 中安装 <code>LiveContainer.ipa</code>，以后在 LiveContainer 容器里即可突破 3 个自签数量限制，装更多开源 IPA。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section">
+        <h2>四、方式 C：Feather 开源本机签名（适合已有 p12 证书用户）</h2>
+        <ol>
+          <li>先通过电脑自签或巨魔将 <code>Feather.ipa</code> 安装到手机。</li>
+          <li>打开 Feather → 设置 → 证书管理，导入你的 <code>.p12</code> 证书、密码与 <code>.mobileprovision</code> 描述文件。</li>
+          <li>将下载好的 IPA 导入 Feather，一键签名安装，支持自定义改名、改图标及多开修改 Bundle ID。</li>
+        </ol>
+      </section>
+
+      <section class="doc-section">
+        <h2>五、夸克网盘下载小技巧</h2>
+        <ul>
+          <li><strong>微信内打不开夸克？</strong>点击本站详情页的「复制链接」按钮，切到 Safari 或直接打开夸克 App 粘贴即可。</li>
+          <li><strong>找不到刚下载的 IPA？</strong>在夸克 App 下载完成后，点文件右侧 <code>...</code> → 选择「用其他应用打开」或「存储到文件」，即可在系统「文件」App 里找到并导入签名工具。</li>
+        </ul>
+      </section>
+    </article>
+
+    <footer class="doc-footer-links">
+      <a href="../">返回资源目录</a>
+      <span>·</span>
+      <a href="./troubleshooting.html">下一篇：常见报错排障指南 →</a>
+      <span>·</span>
+      <a href="../legal.html">版权与侵权声明</a>
+    </footer>
+  </main>
+</body>
+</html>

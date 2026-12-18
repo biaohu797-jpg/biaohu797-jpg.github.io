@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#05070e" />
+  <meta name="theme-color" content="#0d0806" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="深空科技风 iOS 侧载 IPA 精选分享站，夸克网盘极速直连，支持巨魔 TrollStore 与自签安装。" />
+  <meta name="description" content="暖夜液态玻璃风 iOS 侧载 IPA 精选索引站，提供 GitHub 开源直链与夸克网盘双通道、侧载教程与 24 小时侵权下架保障。" />
   <title>IPA Glass · iOS 侧载精选库</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
   <link rel="stylesheet" href="./css/tokens.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
-  <!-- Ambient Deep Space Nebula -->
+  <!-- Warm Sunset Nebula Ambient Backdrop -->
   <div class="ambient-backdrop" aria-hidden="true">
     <div class="ambient-orb ambient-orb--cyan"></div>
     <div class="ambient-orb ambient-orb--violet"></div>
@@ -21,7 +21,7 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Sticky Glass Navigation -->
+  <!-- Sticky Warm Liquid Glass Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <a href="./" class="brand" aria-label="返回首页">
@@ -33,30 +33,54 @@
             <span id="siteTitle" class="brand-title">IPA Glass</span>
             <span class="live-badge"><span class="live-dot"></span>LIVE</span>
           </div>
-          <p id="siteTagline" class="brand-tagline">iOS 侧载精选库 · 夸克网盘直连分发</p>
+          <p id="siteTagline" class="brand-tagline">iOS 侧载精选库 · 开源与网盘索引</p>
         </div>
       </a>
 
-      <div class="topbar-meta" aria-label="实时统计">
-        <span class="mini-stat" title="全站访问量">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
-            <circle cx="12" cy="12" r="3"/>
-          </svg>
-          <span id="topVisits" class="mono">--</span>
-        </span>
-        <span class="mini-stat mini-stat--dl" title="累计下载量">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/>
-          </svg>
-          <span id="topDownloads" class="mono">--</span>
-        </span>
+      <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="快捷入口">
+          <a href="./guides/signing.html" class="nav-pill" title="iOS 自签与侧载教程">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            </svg>
+            <span>教程</span>
+          </a>
+          <button id="favFilterBtn" type="button" class="nav-pill" title="查看我的收藏" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            <span>收藏</span>
+            <em id="favCountBadge" class="nav-count mono" hidden>0</em>
+          </button>
+          <button id="openGuestbookBtn" type="button" class="nav-pill" title="许愿、反馈或侵权联系">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>留言</span>
+          </button>
+        </nav>
+
+        <div class="topbar-meta" aria-label="实时统计">
+          <span class="mini-stat" title="全站访问量">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span id="topVisits" class="mono">--</span>
+          </span>
+          <span class="mini-stat mini-stat--dl" title="累计下载量">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/>
+            </svg>
+            <span id="topDownloads" class="mono">--</span>
+          </span>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <!-- Animated Liquid Glass Intro & Safety Banner -->
+    <!-- Animated Warm Liquid Glass Intro & Safety Banner -->
     <section class="hero-banner liquid-surface" aria-label="站点简介与安全提示">
       <div class="hero-scan-beam" aria-hidden="true"></div>
       <div class="hero-orbit-scene" aria-hidden="true">
@@ -66,9 +90,12 @@
       </div>
 
       <div class="hero-content">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span>iOS SIDELOAD · 资源整理与安全提示</span>
+        <div class="hero-eyebrow-row">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>iOS SIDELOAD · 公益整理 · 安全提示</span>
+          </div>
+          <a href="./legal.html" class="hero-legal-chip">版权与 24h 侵权下架 →</a>
         </div>
 
         <h1 class="hero-headline">
@@ -76,12 +103,12 @@
         </h1>
 
         <p id="noticeText" class="hero-desc">
-          本站收录的 IPA 均整理自开源社区与网络搬运分享，仅供技术学习与体验交流。安装前请自行甄别来源安全，切勿在非官方修改版中登录重要账号。
+          本站收录的 IPA 均整理自开源社区与互联网公开网盘搬运分享，仅供学习与技术交流。安装前请自行甄别安全风险，重要账号切勿随意登录；如涉及版权侵权请联系站长 24 小时内删除。
         </p>
 
         <div class="hero-ticker" aria-live="polite">
           <span class="ticker-badge">提示</span>
-          <span id="heroTickerText" class="ticker-text">点击任意液态玻璃卡片，查看版本详情与下载链接</span>
+          <span id="heroTickerText" class="ticker-text">所有资源均来源于开源社区与网络搬运，安装前请注意甄别文件安全</span>
         </div>
       </div>
     </section>
@@ -116,9 +143,7 @@
         </div>
       </div>
 
-      <div id="categoryBar" class="category-bar" role="tablist" aria-label="软件分类">
-        <!-- Dynamically injected category pills -->
-      </div>
+      <div id="categoryBar" class="category-bar" role="tablist" aria-label="软件分类"></div>
     </section>
 
     <!-- App Cards Grid -->
@@ -129,7 +154,6 @@
       </div>
 
       <div id="appGrid" class="app-grid" aria-live="polite">
-        <!-- Loading Skeletons -->
         <div class="skeleton-card liquid-surface"></div>
         <div class="skeleton-card liquid-surface"></div>
         <div class="skeleton-card liquid-surface"></div>
@@ -144,19 +168,61 @@
             <path d="M8 11h6"/>
           </svg>
         </div>
-        <h3>未找到匹配的 IPA 资源</h3>
-        <p>换个关键词或切换「全部」分类试试看</p>
+        <h3 id="emptyTitle">未找到匹配的 IPA 资源</h3>
+        <p id="emptyDesc">换个关键词或切换「全部」分类试试看</p>
         <button id="resetFiltersBtn" type="button" class="glass-btn-secondary">重置筛选条件</button>
+      </div>
+    </section>
+
+    <!-- Standalone Guides & Safety Strip -->
+    <section id="guidesStrip" class="guides-strip liquid-surface" aria-label="教程与实用指南">
+      <div class="guides-strip-head">
+        <div>
+          <h2>教程与实用指南</h2>
+          <p>第一次接触 iOS 侧载？先看安装教程、报错排查与安全防坑指南</p>
+        </div>
+        <a href="./legal.html" class="guides-legal-link">免责与版权说明 →</a>
+      </div>
+      <div class="guides-pills">
+        <a href="./guides/signing.html" class="guide-card-link">
+          <span class="guide-link-icon">⚡</span>
+          <div>
+            <strong>iOS 侧载与自签教程</strong>
+            <span>巨魔 / SideStore / LiveContainer / 证书</span>
+          </div>
+        </a>
+        <a href="./guides/troubleshooting.html" class="guide-card-link">
+          <span class="guide-link-icon">🛠</span>
+          <div>
+            <strong>安装报错排障指南</strong>
+            <span>未受信任 / 开发者模式 / 闪退 / 续签</span>
+          </div>
+        </a>
+        <a href="./guides/safety.html" class="guide-card-link">
+          <span class="guide-link-icon">🛡</span>
+          <div>
+            <strong>侧载安全与防坑指南</strong>
+            <span>账号隔离 / 识别风险 / 拒绝付费倒卖</span>
+          </div>
+        </a>
       </div>
     </section>
   </main>
 
-  <!-- Discreet Footer -->
+  <!-- Footer with Copyright & Discreet Admin Link -->
   <footer class="site-footer">
     <div class="footer-inner">
-      <p class="footer-note">本站仅作 iOS 侧载技术交流与网盘索引，所有资源均托管于夸克网盘。</p>
+      <p id="footerNote" class="footer-note">本站所有资源均整理自开源社区及网络公开分享，仅作学习交流，请于下载后 24 小时内删除，支持正版。如涉侵权请联系删除。</p>
       <div class="footer-links">
-        <span class="footer-meta">Powered by GitHub Pages</span>
+        <button id="openAnnounceBtn" type="button" class="footer-link-btn">站点公告</button>
+        <span aria-hidden="true">·</span>
+        <a href="./guides/signing.html">自签教程</a>
+        <span aria-hidden="true">·</span>
+        <a href="./guides/safety.html">安全指南</a>
+        <span aria-hidden="true">·</span>
+        <button id="footerGuestbookBtn" type="button" class="footer-link-btn">留言板</button>
+        <span aria-hidden="true">·</span>
+        <a href="./legal.html" class="footer-legal-highlight">版权与侵权下架</a>
         <span aria-hidden="true">·</span>
         <a href="./admin.html" class="admin-entry" title="仅管理员登录维护">
           <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -169,7 +235,9 @@
     </div>
   </footer>
 
-  <!-- Liquid Glass Detail Bottom-Sheet / Modal -->
+  <!-- ======================================================================
+       MODAL 1: Liquid Glass App Detail Bottom-Sheet
+       ====================================================================== -->
   <div id="detailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalAppName" hidden>
     <div class="modal-backdrop" data-close-modal="true"></div>
     <article class="modal-sheet liquid-surface" role="document">
@@ -186,15 +254,22 @@
           <p id="modalAppSubtitle" class="modal-app-subtitle"></p>
           <div id="modalTagRow" class="modal-tags"></div>
         </div>
-        <button id="closeModalBtn" type="button" class="modal-close-btn" aria-label="关闭窗口">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
+        <div class="modal-head-btns">
+          <button id="modalFavBtn" type="button" class="modal-icon-btn" aria-label="收藏该软件" title="收藏">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </button>
+          <button id="closeModalBtn" type="button" class="modal-close-btn" aria-label="关闭窗口">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="modal-body">
-        <!-- Tech Spec Grid -->
+        <!-- Spec Grid -->
         <div class="spec-grid">
           <div class="spec-cell">
             <span class="spec-label">当前版本</span>
@@ -214,6 +289,12 @@
           </div>
         </div>
 
+        <!-- Per-App Warning Callout -->
+        <div id="modalWarningBox" class="modal-warning-box" hidden>
+          <span class="warning-badge">注意</span>
+          <p id="modalWarningText"></p>
+        </div>
+
         <!-- Description -->
         <div class="detail-block">
           <div class="detail-block-head">
@@ -229,7 +310,7 @@
           <p id="modalChangelog"></p>
         </div>
 
-        <!-- Collapsible Sideload Guide -->
+        <!-- Collapsible Sideload Guide + Full Guide Link -->
         <details class="sideload-guide">
           <summary>
             <span>iOS 侧载安装小贴士</span>
@@ -239,12 +320,16 @@
           </summary>
           <div class="guide-content">
             <ul>
-              <li><strong>TrollStore 巨魔用户：</strong>夸克网盘下载 IPA 后，点击右上角「用其他应用打开」直接分享至 TrollStore 永久免签安装。</li>
-              <li><strong>个人自签用户：</strong>可使用 SideStore、AltStore 或轻松签导入该 IPA 完成签名安装。</li>
-              <li><strong>微信内打开提示：</strong>若点击下载无法直接拉起夸克 App，请点击右侧「复制链接」后到 Safari 或夸克 App 中打开。</li>
+              <li><strong>TrollStore 巨魔用户：</strong>下载 IPA 后，点击右上角「用其他应用打开」直接分享至 TrollStore 永久免签安装。</li>
+              <li><strong>自签用户：</strong>可使用 SideStore + LiveContainer 或 Feather 签名安装。</li>
+              <li><strong>遇到报错？</strong>查看完整 <a href="./guides/signing.html" class="inline-guide-link">自签教程</a> 与 <a href="./guides/troubleshooting.html" class="inline-guide-link">安装排障指南</a>。</li>
             </ul>
           </div>
         </details>
+
+        <p class="modal-legal-micro">
+          请于下载后 24 小时内删除测试 · 如链接失效或涉侵权请点击 <button type="button" class="inline-text-btn" id="modalReportBtn">留言 / 侵权反馈</button>
+        </p>
       </div>
 
       <!-- Sticky Bottom Dual-Channel Download Dock -->
@@ -283,6 +368,97 @@
           </button>
         </div>
       </div>
+    </article>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: Startup Site Announcement & Copyright Notice
+       ====================================================================== -->
+  <div id="announceModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="announceTitle" hidden>
+    <div class="modal-backdrop" data-close-announce="true"></div>
+    <article class="modal-sheet modal-sheet--compact liquid-surface" role="document">
+      <div class="modal-header">
+        <div class="announce-badge-icon" aria-hidden="true">✦</div>
+        <div class="modal-title-block">
+          <h2 id="announceTitle" class="modal-app-name">站点公告与安全免责声明</h2>
+          <p class="modal-app-subtitle">公益免费分享 · 严禁倒卖 · 侵权 24 小时内删除</p>
+        </div>
+        <button id="closeAnnounceBtn" type="button" class="modal-close-btn" aria-label="关闭公告">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="announceBody" class="announce-body"></div>
+        <div class="announce-quick-links">
+          <a href="./guides/safety.html" class="announce-sub-link">🛡 阅读安全防坑指南</a>
+          <a href="./legal.html" class="announce-sub-link">⚖️ 版权与侵权下架通道</a>
+        </div>
+      </div>
+
+      <div class="modal-dock">
+        <label class="announce-checkbox">
+          <input id="dontShowAnnounceChk" type="checkbox" checked />
+          <span>不再显示（直到下次公告更新）</span>
+        </label>
+        <button id="confirmAnnounceBtn" type="button" class="dl-channel-btn is-primary" style="width:100%;">我已知晓并继续浏览</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 3: Guestbook / Wishboard / Copyright Feedback (No Login Needed)
+       ====================================================================== -->
+  <div id="guestbookModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle" hidden>
+    <div class="modal-backdrop" data-close-guestbook="true"></div>
+    <article class="modal-sheet modal-sheet--compact liquid-surface" role="document">
+      <div class="modal-header">
+        <div class="announce-badge-icon" aria-hidden="true">✉</div>
+        <div class="modal-title-block">
+          <h2 id="guestbookTitle" class="modal-app-name">留言板与许愿墙</h2>
+          <p class="modal-app-subtitle">免登录提交 · 留言仅站长可见，不会公开暴露隐私</p>
+        </div>
+        <button id="closeGuestbookBtn" type="button" class="modal-close-btn" aria-label="关闭留言板">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <form id="guestbookForm" class="modal-body guestbook-form">
+        <div class="gb-type-row" role="radiogroup" aria-label="留言分类">
+          <button type="button" class="gb-type-pill is-active" data-gb-type="许愿上架">许愿上架</button>
+          <button type="button" class="gb-type-pill" data-gb-type="链接失效">链接失效</button>
+          <button type="button" class="gb-type-pill" data-gb-type="使用建议">使用建议</button>
+          <button type="button" class="gb-type-pill gb-type-pill--legal" data-gb-type="版权 / 侵权联系">版权 / 侵权联系</button>
+        </div>
+
+        <div class="gb-row-2">
+          <label class="gb-field">
+            <span>昵称（选填）</span>
+            <input id="gbName" type="text" maxlength="32" placeholder="匿名访客" />
+          </label>
+          <label class="gb-field">
+            <span>回邮 / 联系方式（选填）</span>
+            <input id="gbContact" type="text" maxlength="64" placeholder="方便回复进度" />
+          </label>
+        </div>
+
+        <label class="gb-field">
+          <div class="gb-label-head">
+            <span>留言内容 *</span>
+            <span id="gbCharCount" class="mono">0 / 300</span>
+          </div>
+          <textarea id="gbMessage" rows="4" maxlength="300" required placeholder="例如：想许愿某款开源 IPA、反馈某款软件的网盘提取码失效，或提交版权侵权下架说明..."></textarea>
+        </label>
+
+        <div class="gb-actions">
+          <button id="gbSubmitBtn" type="submit" class="dl-channel-btn is-primary" style="width:100%;">提交留言给站长</button>
+        </div>
+        <p id="gbModeHint" class="gb-hint"></p>
+      </form>
     </article>
   </div>
 

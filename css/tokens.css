@@ -1,62 +1,63 @@
 /* ==========================================================================
-   IPA Glass Hub — Deep Space Tech × iOS Liquid Glass Design System
-   Mobile-first design tokens, nebula ambient backdrop & glass surface utilities
+   IPA Glass Hub — Warm Obsidian × Amber-Coral Liquid Glass Design System
+   Mobile-first warm-dark futuristic glass tokens, sunset aurora & refraction
    ========================================================================== */
 
 :root {
-  /* Deep Space Surfaces */
-  --bg-void: #05070e;
-  --bg-deep: #090e1c;
-  --bg-elevated: rgba(15, 22, 40, 0.72);
+  /* Warm Obsidian Surfaces */
+  --bg-void: #0d0806;
+  --bg-deep: #160e0b;
+  --bg-elevated: rgba(30, 19, 14, 0.78);
 
-  /* Liquid Glass Material */
+  /* Warm Liquid Glass Material */
   --glass-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.095) 0%,
-    rgba(255, 255, 255, 0.038) 52%,
-    rgba(56, 242, 255, 0.045) 100%
+    rgba(255, 238, 218, 0.095) 0%,
+    rgba(255, 224, 194, 0.038) 52%,
+    rgba(255, 162, 92, 0.055) 100%
   );
   --glass-bg-strong: linear-gradient(
     155deg,
-    rgba(22, 30, 52, 0.86) 0%,
-    rgba(11, 16, 30, 0.9) 55%,
-    rgba(18, 26, 48, 0.88) 100%
+    rgba(38, 24, 18, 0.9) 0%,
+    rgba(20, 13, 10, 0.94) 56%,
+    rgba(36, 19, 22, 0.9) 100%
   );
   --glass-bg-hover: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.055) 50%,
-    rgba(56, 242, 255, 0.09) 100%
+    rgba(255, 238, 218, 0.145) 0%,
+    rgba(255, 220, 188, 0.06) 50%,
+    rgba(255, 160, 88, 0.11) 100%
   );
-  --glass-blur: blur(22px) saturate(185%);
-  --glass-blur-heavy: blur(32px) saturate(210%);
-  --glass-border-subtle: rgba(255, 255, 255, 0.12);
-  --glass-highlight-top: inset 0 1px 0.5px rgba(255, 255, 255, 0.34);
-  --glass-highlight-bottom: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  --glass-shadow: 0 14px 38px -12px rgba(0, 0, 0, 0.68),
-    0 2px 10px -2px rgba(0, 0, 0, 0.45);
-  --glass-shadow-glow: 0 16px 42px -12px rgba(0, 188, 255, 0.25),
-    0 4px 16px -4px rgba(0, 0, 0, 0.6);
+  --glass-blur: blur(22px) saturate(175%);
+  --glass-blur-heavy: blur(32px) saturate(195%);
+  --glass-border-subtle: rgba(255, 224, 192, 0.14);
+  --glass-highlight-top: inset 0 1px 0.5px rgba(255, 240, 222, 0.34);
+  --glass-highlight-bottom: inset 0 -1px 0 rgba(255, 196, 145, 0.08);
+  --glass-shadow: 0 14px 38px -12px rgba(0, 0, 0, 0.72),
+    0 2px 10px -2px rgba(0, 0, 0, 0.48);
+  --glass-shadow-glow: 0 16px 42px -12px rgba(255, 152, 76, 0.28),
+    0 4px 16px -4px rgba(0, 0, 0, 0.62);
 
-  /* Tech Neon Accents */
-  --accent-cyan: #38f2ff;
-  --accent-blue: #4f8cff;
-  --accent-violet: #9d5cff;
-  --accent-emerald: #2ee59d;
+  /* Warm Sunset & Amber-Gold Accents (mapped onto semantic vars for full compatibility) */
+  --accent-cyan: #ffbe73;
+  --accent-blue: #ff8e53;
+  --accent-violet: #f46674;
+  --accent-gold: #ffd98a;
+  --accent-emerald: #34d399;
   --accent-amber: #fbbf24;
   --accent-rose: #fb7185;
-  --accent-gradient: linear-gradient(135deg, #25d9ff 0%, #4f8cff 52%, #9d5cff 100%);
+  --accent-gradient: linear-gradient(135deg, #ffd480 0%, #ff914d 52%, #f46674 100%);
   --accent-gradient-soft: linear-gradient(
     135deg,
-    rgba(37, 217, 255, 0.22) 0%,
-    rgba(79, 140, 255, 0.18) 55%,
-    rgba(157, 92, 255, 0.22) 100%
+    rgba(255, 212, 128, 0.22) 0%,
+    rgba(255, 145, 77, 0.18) 55%,
+    rgba(244, 102, 116, 0.22) 100%
   );
 
-  /* Typography */
-  --text-primary: #f2f7ff;
-  --text-secondary: rgba(214, 228, 255, 0.74);
-  --text-muted: rgba(168, 189, 226, 0.52);
+  /* Warm Typography */
+  --text-primary: #fff7ee;
+  --text-secondary: rgba(250, 228, 206, 0.78);
+  --text-muted: rgba(216, 184, 158, 0.56);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
@@ -139,7 +140,7 @@ img {
 }
 
 /* ==========================================================================
-   Ambient Deep-Space Nebula Backdrop (GPU-composited, battery friendly)
+   Warm Sunset Nebula Backdrop (GPU-composited, battery friendly)
    ========================================================================== */
 
 .ambient-backdrop {
@@ -148,48 +149,48 @@ img {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at 50% -10%, #101d3b 0%, #060913 55%, #04060b 100%);
+  background: radial-gradient(circle at 50% -10%, #2c170d 0%, #120a07 52%, #0a0605 100%);
 }
 
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(84px);
-  opacity: 0.42;
+  filter: blur(88px);
+  opacity: 0.44;
   will-change: transform;
 }
 
 .ambient-orb--cyan {
-  width: 340px;
-  height: 340px;
-  top: -90px;
+  width: 360px;
+  height: 360px;
+  top: -100px;
   left: -80px;
-  background: radial-gradient(circle, rgba(56, 242, 255, 0.72) 0%, rgba(56, 242, 255, 0) 70%);
+  background: radial-gradient(circle, rgba(255, 174, 84, 0.72) 0%, rgba(255, 174, 84, 0) 70%);
   animation: orbDriftA 18s ease-in-out infinite alternate;
 }
 
 .ambient-orb--violet {
-  width: 380px;
-  height: 380px;
-  top: 22%;
-  right: -130px;
-  background: radial-gradient(circle, rgba(157, 92, 255, 0.65) 0%, rgba(157, 92, 255, 0) 70%);
+  width: 390px;
+  height: 390px;
+  top: 20%;
+  right: -135px;
+  background: radial-gradient(circle, rgba(244, 102, 116, 0.56) 0%, rgba(244, 102, 116, 0) 70%);
   animation: orbDriftB 22s ease-in-out infinite alternate;
 }
 
 .ambient-orb--blue {
-  width: 360px;
-  height: 360px;
-  bottom: -120px;
-  left: 18%;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.55) 0%, rgba(59, 130, 246, 0) 70%);
+  width: 370px;
+  height: 370px;
+  bottom: -130px;
+  left: 16%;
+  background: radial-gradient(circle, rgba(235, 128, 52, 0.48) 0%, rgba(235, 128, 52, 0) 70%);
   animation: orbDriftC 25s ease-in-out infinite alternate;
 }
 
 .ambient-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(148, 197, 255, 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 206, 154, 0.14) 1px, transparent 1px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 10%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 10%, transparent 82%);
@@ -197,30 +198,18 @@ img {
 }
 
 @keyframes orbDriftA {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(44px, 36px, 0) scale(1.12);
-  }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(44px, 36px, 0) scale(1.12); }
 }
 
 @keyframes orbDriftB {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(-48px, 42px, 0) scale(1.08);
-  }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-48px, 42px, 0) scale(1.08); }
 }
 
 @keyframes orbDriftC {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    transform: translate3d(38px, -40px, 0) scale(1.14);
-  }
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(38px, -40px, 0) scale(1.14); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,7 +219,7 @@ img {
 }
 
 /* ==========================================================================
-   Reusable Liquid Glass Surface Primitives
+   Reusable Warm Liquid Glass Surface Primitives
    ========================================================================== */
 
 .liquid-surface {
@@ -243,7 +232,7 @@ img {
   isolation: isolate;
 }
 
-/* Prismatic Liquid Glass Refractive Rim */
+/* Warm Champagne-Amber Prismatic Refractive Rim */
 .liquid-surface::before {
   content: "";
   position: absolute;
@@ -252,10 +241,10 @@ img {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(56, 242, 255, 0.24) 28%,
-    rgba(255, 255, 255, 0.06) 56%,
-    rgba(157, 92, 255, 0.28) 100%
+    rgba(255, 242, 224, 0.46) 0%,
+    rgba(255, 190, 115, 0.3) 28%,
+    rgba(255, 232, 206, 0.06) 56%,
+    rgba(244, 102, 116, 0.32) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -275,7 +264,7 @@ img {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  width: min(92vw, 380px);
+  width: min(92vw, 390px);
   pointer-events: none;
 }
 
@@ -285,13 +274,13 @@ img {
   gap: 9px;
   padding: 11px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(14, 22, 42, 0.9);
+  background: rgba(34, 21, 15, 0.94);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid rgba(56, 242, 255, 0.34);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  border: 1px solid rgba(255, 190, 115, 0.42);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 240, 220, 0.28);
   color: var(--text-primary);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   opacity: 0;
@@ -307,11 +296,11 @@ img {
 }
 
 .toast--success {
-  border-color: rgba(46, 229, 157, 0.48);
+  border-color: rgba(52, 211, 153, 0.52);
 }
 
 .toast--error {
-  border-color: rgba(251, 113, 133, 0.55);
+  border-color: rgba(251, 113, 133, 0.58);
 }
 
 .toast-dot {
@@ -351,7 +340,7 @@ img {
   border: 0;
 }
 
-/* Custom Subtle Scrollbar */
+/* Custom Warm Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -362,10 +351,10 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 185, 255, 0.22);
+  background: rgba(255, 198, 142, 0.22);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 242, 255, 0.36);
+  background: rgba(255, 190, 115, 0.42);
 }

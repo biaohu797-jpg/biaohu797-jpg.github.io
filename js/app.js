@@ -1,60 +1,51 @@
 /* ==========================================================================
-   IPA Glass Hub — Storefront Controller
-   数据加载、搜索筛选、液态玻璃卡片渲染、详情弹窗与夸克网盘一键交互
+   IPA Glass Hub — Storefront Controller (V2: Warm Glass, Favorites, Notice, Guestbook)
    ========================================================================== */
 
 (function () {
   const { config, analytics } = window.IPAHub;
+  const FAV_STORAGE_KEY = "ipahub_favorites_v1";
+  const ANNOUNCE_STORAGE_KEY = "ipahub_announce_seen_v1";
 
-  // Embedded emergency fallback in case index.html is opened directly via file://
   const FALLBACK_DATA = {
     site: {
       title: "IPA Glass",
-      tagline: "iOS 侧载精选库 · 夸克网盘直连分发",
-      notice: "当前处于本地直开预览模式，部署至 GitHub Pages 后将自动读取仓库 data/apps.json 并启用全站跨设备统计。",
+      tagline: "iOS 侧载精选库 · 开源与网盘索引",
+      notice: "本站收录的 IPA 均整理自开源社区与互联网公开网盘搬运分享，仅供学习与技术交流。安装前请自行甄别安全风险，重要账号切勿随意登录。",
+      footerNote: "本站所有资源均整理自开源社区及网络公开分享，仅作学习交流，请于下载后 24 小时内删除，支持正版。如涉侵权请联系删除。",
+      contactEmail: "admin@example.com",
+      announcementVersion: "v2.0",
+      announcementText: "1. 本站为个人非营利公益性质的 iOS 侧载索引站，免费开放，严禁倒卖。\n2. 站内资源均整理自开源社区与公开网盘，请自行甄别安全并勿登录重要账号。\n3. 如涉及版权侵权，请点击页脚「版权与侵权下架」联系站长，24 小时内删除。",
       baseVisits: 1280
     },
-    apps: [
-      {
-        id: "trollstore-helper",
-        name: "TrollStore 巨魔助手",
-        subtitle: "永久免签核心安装器 · 支持 iOS 14.0 - 17.0",
-        version: "2.0.15",
-        size: "4.8 MB",
-        iosMin: "iOS 14.0+",
-        category: "系统实用",
-        tags: ["巨魔核心", "永久免签", "开源纯净"],
-        icon: "",
-        accent: ["#22d3ee", "#2563eb"],
-        description: "基于 CoreTrust 漏洞实现的永久签名工具，支持符合版本条件的 iPhone / iPad 直接永久安装任意 IPA，无需 7 天续签。",
-        changelog: "v2.0.15：修复部分设备图标缓存刷新延迟问题。",
-        quarkUrl: "https://pan.quark.cn/s/exampleTrollStore",
-        extractCode: "8K2P",
-        updatedAt: "2026-12-15",
-        featured: true,
-        visible: true,
-        baseDownloads: 462
-      }
-    ]
+    apps: []
   };
 
   const state = {
     site: {},
     apps: [],
-    cloudDownloads: {}, // appId -> cloud increment count
+    cloudDownloads: {},
+    favorites: new Set(),
+    favOnly: false,
     category: "全部",
     sort: "featured",
     query: "",
-    activeAppId: null
+    activeAppId: null,
+    guestbookType: "许愿上架"
   };
 
-  // DOM References
   const dom = {
     siteTitle: document.getElementById("siteTitle"),
     siteTagline: document.getElementById("siteTagline"),
     topVisits: document.getElementById("topVisits"),
     topDownloads: document.getElementById("topDownloads"),
+    favFilterBtn: document.getElementById("favFilterBtn"),
+    favCountBadge: document.getElementById("favCountBadge"),
+    openGuestbookBtn: document.getElementById("openGuestbookBtn"),
+    footerGuestbookBtn: document.getElementById("footerGuestbookBtn"),
+    openAnnounceBtn: document.getElementById("openAnnounceBtn"),
     noticeText: document.getElementById("noticeText"),
+    footerNote: document.getElementById("footerNote"),
     heroTickerText: document.getElementById("heroTickerText"),
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
@@ -64,9 +55,14 @@
     resultCount: document.getElementById("resultCount"),
     appGrid: document.getElementById("appGrid"),
     emptyState: document.getElementById("emptyState"),
+    emptyTitle: document.getElementById("emptyTitle"),
+    emptyDesc: document.getElementById("emptyDesc"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+
+    // Detail Modal
     detailModal: document.getElementById("detailModal"),
     closeModalBtn: document.getElementById("closeModalBtn"),
+    modalFavBtn: document.getElementById("modalFavBtn"),
     modalAppIcon: document.getElementById("modalAppIcon"),
     modalAppName: document.getElementById("modalAppName"),
     modalAppSubtitle: document.getElementById("modalAppSubtitle"),
@@ -75,10 +71,13 @@
     modalSize: document.getElementById("modalSize"),
     modalIos: document.getElementById("modalIos"),
     modalDownloads: document.getElementById("modalDownloads"),
+    modalWarningBox: document.getElementById("modalWarningBox"),
+    modalWarningText: document.getElementById("modalWarningText"),
     modalUpdatedAt: document.getElementById("modalUpdatedAt"),
     modalDescription: document.getElementById("modalDescription"),
     modalChangelogWrap: document.getElementById("modalChangelogWrap"),
     modalChangelog: document.getElementById("modalChangelog"),
+    modalReportBtn: document.getElementById("modalReportBtn"),
     modalCodeRow: document.getElementById("modalCodeRow"),
     modalExtractCode: document.getElementById("modalExtractCode"),
     copyCodeBtn: document.getElementById("copyCodeBtn"),
@@ -87,11 +86,31 @@
     githubDownloadBtn: document.getElementById("githubDownloadBtn"),
     githubBtnLabel: document.getElementById("githubBtnLabel"),
     copyLinkBtn: document.getElementById("copyLinkBtn"),
+
+    // Announcement Modal
+    announceModal: document.getElementById("announceModal"),
+    closeAnnounceBtn: document.getElementById("closeAnnounceBtn"),
+    confirmAnnounceBtn: document.getElementById("confirmAnnounceBtn"),
+    dontShowAnnounceChk: document.getElementById("dontShowAnnounceChk"),
+    announceBody: document.getElementById("announceBody"),
+
+    // Guestbook Modal
+    guestbookModal: document.getElementById("guestbookModal"),
+    closeGuestbookBtn: document.getElementById("closeGuestbookBtn"),
+    guestbookForm: document.getElementById("guestbookForm"),
+    gbTypeBtns: Array.from(document.querySelectorAll(".gb-type-pill")),
+    gbName: document.getElementById("gbName"),
+    gbContact: document.getElementById("gbContact"),
+    gbMessage: document.getElementById("gbMessage"),
+    gbCharCount: document.getElementById("gbCharCount"),
+    gbSubmitBtn: document.getElementById("gbSubmitBtn"),
+    gbModeHint: document.getElementById("gbModeHint"),
+
     toastContainer: document.getElementById("toastContainer")
   };
 
   // ========================================================================
-  // Utilities
+  // Utilities & Favorites Storage
   // ========================================================================
 
   function escapeHtml(str) {
@@ -103,10 +122,49 @@
       .replace(/'/g, "&#39;");
   }
 
+  function loadFavorites() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || "[]");
+      state.favorites = new Set(Array.isArray(arr) ? arr : []);
+    } catch (_) {
+      state.favorites = new Set();
+    }
+    syncFavCountBadge();
+  }
+
+  function saveFavorites() {
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(state.favorites)));
+    } catch (_) {}
+    syncFavCountBadge();
+  }
+
+  function syncFavCountBadge() {
+    const count = state.favorites.size;
+    if (dom.favCountBadge) {
+      dom.favCountBadge.textContent = String(count);
+      dom.favCountBadge.hidden = count === 0;
+    }
+  }
+
+  function toggleFavorite(appId) {
+    if (!appId) return;
+    if (state.favorites.has(appId)) {
+      state.favorites.delete(appId);
+      showToast("已取消收藏");
+    } else {
+      state.favorites.add(appId);
+      showToast("已加入我的收藏（保存在本机浏览器）", "success");
+    }
+    saveFavorites();
+    renderAppGrid();
+    if (state.activeAppId === appId && dom.modalFavBtn) {
+      dom.modalFavBtn.classList.toggle("is-faved", state.favorites.has(appId));
+    }
+  }
+
   function getAppDownloads(app) {
-    const base = Number(app.baseDownloads) || 0;
-    const cloud = Number(state.cloudDownloads[app.id]) || 0;
-    return base + cloud;
+    return (Number(app.baseDownloads) || 0) + (Number(state.cloudDownloads[app.id]) || 0);
   }
 
   function getTotalDownloads() {
@@ -132,9 +190,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       }
-    } catch (_) {
-      // Fallback below
-    }
+    } catch (_) {}
     try {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -152,32 +208,26 @@
   }
 
   const FALLBACK_ACCENTS = [
-    ["#22d3ee", "#2563eb"],
-    ["#60a5fa", "#7c3aed"],
-    ["#f472b6", "#9333ea"],
+    ["#ffb86c", "#f46674"],
+    ["#ff9f43", "#ee5253"],
+    ["#f6c453", "#e67e22"],
+    ["#38bdf8", "#6366f1"],
     ["#34d399", "#0ea5e9"],
-    ["#fb923c", "#e11d48"],
-    ["#818cf8", "#06b6d4"]
+    ["#f472b6", "#9333ea"]
   ];
 
   function getAppAccent(app, idx) {
-    if (Array.isArray(app.accent) && app.accent.length >= 2) {
-      return app.accent;
-    }
+    if (Array.isArray(app.accent) && app.accent.length >= 2) return app.accent;
     let hash = idx || 0;
     const idStr = String(app.id || app.name || "");
-    for (let i = 0; i < idStr.length; i++) {
-      hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
-    }
+    for (let i = 0; i < idStr.length; i++) hash = (hash * 31 + idStr.charCodeAt(i)) >>> 0;
     return FALLBACK_ACCENTS[hash % FALLBACK_ACCENTS.length];
   }
 
   function getMonogram(name) {
     const clean = String(name || "IPA").trim();
     const asciiMatch = clean.match(/[A-Za-z0-9]+/);
-    if (asciiMatch && asciiMatch[0].length >= 2) {
-      return asciiMatch[0].slice(0, 2).toUpperCase();
-    }
+    if (asciiMatch && asciiMatch[0].length >= 2) return asciiMatch[0].slice(0, 2).toUpperCase();
     return clean.slice(0, 1).toUpperCase();
   }
 
@@ -185,7 +235,6 @@
     const [c1, c2] = getAppAccent(app, idx);
     const glyph = escapeHtml(getMonogram(app.name));
     const fallbackBg = `linear-gradient(135deg, ${c1}, ${c2})`;
-
     if (app.icon && app.icon.trim()) {
       return `<img src="${escapeHtml(app.icon.trim())}" alt="${escapeHtml(app.name)}" loading="lazy" onerror="this.outerHTML='<span class=\\'app-icon-glyph\\' style=\\'background:${fallbackBg}\\'>${glyph}</span>'" />`;
     }
@@ -193,7 +242,7 @@
   }
 
   // ========================================================================
-  // Data Loading
+  // Data Loading & Hero Ticker
   // ========================================================================
 
   async function loadCatalog() {
@@ -208,15 +257,11 @@
     }
   }
 
-  // ========================================================================
-  // Rendering
-  // ========================================================================
-
   const TICKER_MESSAGES = [
-    "所有资源均来源于开源社区与网络搬运，安装前请注意甄别文件安全",
-    "开源工具优先直连 GitHub 官方发布页，其余分享资源托管于夸克网盘",
-    "点击任意液态玻璃卡片查看适配系统、说明与一键复制提取码",
-    "侧载软件切勿轻易登录重要 Apple ID 或涉及资金的私人账号"
+    "所有资源均来源于开源社区与公开网盘搬运，下载后请于 24 小时内删除测试",
+    "每款应用支持「网盘下载」与「GitHub 开源直链」双通道，点星标即可本地收藏",
+    "如您是版权方或原作者发现侵权链接，请联系站长，核实后 24 小时内立即移除",
+    "切勿在未知修改版 IPA 中登录主力 Apple ID、微信主号或支付类重要账号"
   ];
 
   function startHeroTicker() {
@@ -230,8 +275,12 @@
         dom.heroTickerText.textContent = TICKER_MESSAGES[idx];
         dom.heroTickerText.classList.remove("is-fading");
       }, 320);
-    }, 4200);
+    }, 4400);
   }
+
+  // ========================================================================
+  // Rendering
+  // ========================================================================
 
   function renderSiteMeta() {
     const title = state.site.title || config.defaultSiteTitle;
@@ -243,14 +292,15 @@
     if (dom.noticeText && state.site.notice && state.site.notice.trim()) {
       dom.noticeText.textContent = state.site.notice.trim();
     }
-
+    if (dom.footerNote && state.site.footerNote && state.site.footerNote.trim()) {
+      dom.footerNote.textContent = state.site.footerNote.trim();
+    }
     updateTotalDownloadsDisplay();
   }
 
   function updateTotalDownloadsDisplay(bump) {
     if (!dom.topDownloads) return;
-    const total = getTotalDownloads();
-    dom.topDownloads.textContent = analytics.formatNumber(total);
+    dom.topDownloads.textContent = analytics.formatNumber(getTotalDownloads());
     if (bump) {
       const pill = dom.topDownloads.closest(".mini-stat");
       if (pill) {
@@ -265,19 +315,15 @@
   function renderCategories() {
     const set = new Set(["全部"]);
     state.apps.forEach((app) => {
-      if (app.category && app.category.trim()) {
-        set.add(app.category.trim());
-      }
+      if (app.category && app.category.trim()) set.add(app.category.trim());
     });
     const categories = Array.from(set);
-    if (!categories.includes(state.category)) {
-      state.category = "全部";
-    }
+    if (!categories.includes(state.category)) state.category = "全部";
 
     dom.categoryBar.innerHTML = categories
       .map((cat) => {
-        const active = cat === state.category ? "is-active" : "";
-        return `<button type="button" role="tab" aria-selected="${cat === state.category}" class="cat-pill ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        const active = cat === state.category && !state.favOnly ? "is-active" : "";
+        return `<button type="button" role="tab" aria-selected="${Boolean(active)}" class="cat-pill ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
       })
       .join("");
   }
@@ -285,9 +331,8 @@
   function getFilteredApps() {
     const q = state.query.trim().toLowerCase();
     let list = state.apps.filter((app) => {
-      if (state.category !== "全部" && app.category !== state.category) {
-        return false;
-      }
+      if (state.favOnly && !state.favorites.has(app.id)) return false;
+      if (!state.favOnly && state.category !== "全部" && app.category !== state.category) return false;
       if (!q) return true;
       const haystack = [
         app.name,
@@ -295,6 +340,7 @@
         app.category,
         app.version,
         app.description,
+        app.warning,
         ...(Array.isArray(app.tags) ? app.tags : [])
       ]
         .join(" ")
@@ -308,7 +354,6 @@
     } else if (state.sort === "newest") {
       list.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
     } else {
-      // Featured first, then keep curated JSON order
       list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
     }
     return list;
@@ -316,11 +361,19 @@
 
   function renderAppGrid() {
     const list = getFilteredApps();
-    dom.listHeading.textContent = state.category === "全部" ? "全部资源" : state.category;
+    dom.listHeading.textContent = state.favOnly
+      ? "我的收藏"
+      : state.category === "全部"
+      ? "全部资源"
+      : state.category;
     dom.resultCount.textContent = `${list.length} 项`;
 
     if (list.length === 0) {
       dom.appGrid.innerHTML = "";
+      dom.emptyTitle.textContent = state.favOnly ? "还没有收藏任何 IPA" : "未找到匹配的 IPA 资源";
+      dom.emptyDesc.textContent = state.favOnly
+        ? "点击任意软件卡片右上角的星星即可加入本机收藏夹"
+        : "换个关键词或切换「全部」分类试试看";
       dom.emptyState.hidden = false;
       return;
     }
@@ -330,10 +383,15 @@
       .map((app, idx) => {
         const dl = analytics.formatNumber(getAppDownloads(app));
         const tags = Array.isArray(app.tags) ? app.tags.slice(0, 2) : [];
+        const [glowColor] = getAppAccent(app, idx);
+        const isFaved = state.favorites.has(app.id);
+
         return `
-          <button type="button" class="ipa-card liquid-surface" data-app-id="${escapeHtml(app.id)}" aria-label="查看 ${escapeHtml(app.name)} 详情">
+          <div role="button" tabindex="0" class="ipa-card liquid-surface" data-app-id="${escapeHtml(app.id)}" aria-label="查看 ${escapeHtml(app.name)} 详情">
             <div class="card-main">
-              <div class="app-icon-box">${renderIconMarkup(app, idx)}</div>
+              <div class="app-icon-box" style="--icon-glow:${escapeHtml(glowColor)}">
+                <div class="app-icon-inner">${renderIconMarkup(app, idx)}</div>
+              </div>
               <div class="card-info">
                 <div class="card-title-row">
                   <h3 class="card-name">${escapeHtml(app.name)}</h3>
@@ -346,11 +404,11 @@
                   <span>${escapeHtml(app.iosMin || "iOS 14+")}</span>
                 </div>
               </div>
-              <span class="card-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18 6-6-6-6"/>
+              <button type="button" class="fav-star-btn ${isFaved ? "is-faved" : ""}" data-fav-id="${escapeHtml(app.id)}" aria-label="${isFaved ? "取消收藏" : "收藏"}" title="${isFaved ? "取消收藏" : "加入收藏"}">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                 </svg>
-              </span>
+              </button>
             </div>
 
             <div class="card-footer">
@@ -365,7 +423,7 @@
                 <span>${dl}</span>
               </span>
             </div>
-          </button>
+          </div>
         `;
       })
       .join("");
@@ -375,7 +433,6 @@
     const app = state.apps.find((a) => a.id === appId);
     if (!app) return;
     const formatted = analytics.formatNumber(getAppDownloads(app));
-
     const badge = dom.appGrid.querySelector(`[data-dl-badge="${CSS.escape(appId)}"]`);
     if (badge) {
       const span = badge.querySelector("span");
@@ -385,17 +442,29 @@
         setTimeout(() => badge.classList.remove("is-bumped"), 420);
       }
     }
-
-    if (state.activeAppId === appId) {
-      dom.modalDownloads.textContent = formatted;
-    }
-
+    if (state.activeAppId === appId) dom.modalDownloads.textContent = formatted;
     updateTotalDownloadsDisplay(bump);
   }
 
   // ========================================================================
-  // Detail Modal
+  // Modal Helpers (Detail, Announcement, Guestbook)
   // ========================================================================
+
+  function openModalEl(overlay) {
+    overlay.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => overlay.classList.add("is-open"));
+  }
+
+  function closeModalEl(overlay) {
+    if (overlay.hidden) return;
+    overlay.classList.remove("is-open");
+    setTimeout(() => {
+      if (!overlay.classList.contains("is-open")) overlay.hidden = true;
+      const anyOpen = [dom.detailModal, dom.announceModal, dom.guestbookModal].some((m) => !m.hidden);
+      if (!anyOpen) document.body.classList.remove("modal-open");
+    }, 260);
+  }
 
   function openDetailModal(appId) {
     const idx = state.apps.findIndex((a) => a.id === appId);
@@ -406,12 +475,11 @@
     dom.modalAppIcon.innerHTML = renderIconMarkup(app, idx);
     dom.modalAppName.textContent = app.name;
     dom.modalAppSubtitle.textContent = app.subtitle || "";
+    dom.modalFavBtn.classList.toggle("is-faved", state.favorites.has(app.id));
 
     const allTags = [];
     if (app.category) allTags.push(`<span class="tag-chip tag-chip--cat">${escapeHtml(app.category)}</span>`);
-    if (Array.isArray(app.tags)) {
-      app.tags.forEach((t) => allTags.push(`<span class="tag-chip">${escapeHtml(t)}</span>`));
-    }
+    if (Array.isArray(app.tags)) app.tags.forEach((t) => allTags.push(`<span class="tag-chip">${escapeHtml(t)}</span>`));
     dom.modalTagRow.innerHTML = allTags.join("");
 
     dom.modalVersion.textContent = `v${app.version || "1.0"}`;
@@ -420,6 +488,13 @@
     dom.modalDownloads.textContent = analytics.formatNumber(getAppDownloads(app));
     dom.modalUpdatedAt.textContent = app.updatedAt ? `更新于 ${app.updatedAt}` : "";
     dom.modalDescription.textContent = app.description || "暂无详细介绍。";
+
+    if (app.warning && app.warning.trim()) {
+      dom.modalWarningText.textContent = app.warning.trim();
+      dom.modalWarningBox.hidden = false;
+    } else {
+      dom.modalWarningBox.hidden = true;
+    }
 
     if (app.changelog && app.changelog.trim()) {
       dom.modalChangelog.textContent = app.changelog.trim();
@@ -439,7 +514,6 @@
       dom.modalCodeRow.hidden = true;
     }
 
-    // Dual Download Channels: Quark Netdisk & GitHub
     dom.quarkDownloadBtn.className = "dl-channel-btn dl-channel-btn--quark";
     dom.githubDownloadBtn.className = "dl-channel-btn dl-channel-btn--github";
 
@@ -459,23 +533,109 @@
       dom.githubBtnLabel.textContent = "无 GitHub 源";
     }
 
-    dom.detailModal.hidden = false;
-    document.body.classList.add("modal-open");
-    requestAnimationFrame(() => dom.detailModal.classList.add("is-open"));
+    openModalEl(dom.detailModal);
   }
 
   function closeDetailModal() {
-    if (dom.detailModal.hidden) return;
-    dom.detailModal.classList.remove("is-open");
-    document.body.classList.remove("modal-open");
     state.activeAppId = null;
-    setTimeout(() => {
-      if (!dom.detailModal.classList.contains("is-open")) {
-        dom.detailModal.hidden = true;
-      }
-    }, 280);
+    closeModalEl(dom.detailModal);
   }
 
+  // Startup Announcement
+  function openAnnounceModal() {
+    const text = (state.site.announcementText || FALLBACK_DATA.site.announcementText).trim();
+    dom.announceBody.textContent = text;
+    openModalEl(dom.announceModal);
+  }
+
+  function closeAnnounceModal(recordSeen) {
+    if (recordSeen && dom.dontShowAnnounceChk.checked) {
+      const ver = state.site.announcementVersion || "v2.0";
+      try { localStorage.setItem(ANNOUNCE_STORAGE_KEY, ver); } catch (_) {}
+    }
+    closeModalEl(dom.announceModal);
+  }
+
+  function maybeShowStartupAnnouncement() {
+    const ver = (state.site.announcementVersion || "").trim();
+    const text = (state.site.announcementText || "").trim();
+    if (!ver || !text) return;
+    try {
+      if (localStorage.getItem(ANNOUNCE_STORAGE_KEY) === ver) return;
+    } catch (_) {}
+    setTimeout(openAnnounceModal, 420);
+  }
+
+  // Guestbook / Wishboard
+  function openGuestbookModal(defaultType, prefillText) {
+    if (defaultType) {
+      state.guestbookType = defaultType;
+      dom.gbTypeBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.gbType === defaultType));
+    }
+    if (typeof prefillText === "string") {
+      dom.gbMessage.value = prefillText;
+      dom.gbCharCount.textContent = `${prefillText.length} / 300`;
+    }
+    const hasKey = Boolean((state.site.guestbookWeb3FormsKey || "").trim());
+    const email = (state.site.contactEmail || "admin@example.com").trim();
+    dom.gbModeHint.textContent = hasKey
+      ? "已启用在线直投通道：提交后将静默发送至站长收件箱，无需登录。"
+      : `提交后将自动复制留言内容并唤起邮件发至 ${email}（站长亦可在后台填入免费 Web3Forms Key 开启免邮箱客户端直投）。`;
+    openModalEl(dom.guestbookModal);
+  }
+
+  async function handleGuestbookSubmit(e) {
+    e.preventDefault();
+    const msg = dom.gbMessage.value.trim();
+    if (!msg) {
+      showToast("请先填写留言内容", "error");
+      return;
+    }
+    const nickname = dom.gbName.value.trim() || "匿名访客";
+    const contact = dom.gbContact.value.trim() || "未填写";
+    const type = state.guestbookType;
+    const key = (state.site.guestbookWeb3FormsKey || "").trim();
+
+    if (key) {
+      dom.gbSubmitBtn.disabled = true;
+      dom.gbSubmitBtn.textContent = "正在发送...";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: key,
+            subject: `[${state.site.title || "IPA Glass"}][${type}] 来自 ${nickname}`,
+            from_name: nickname,
+            message: `分类：${type}\n昵称：${nickname}\n联系方式：${contact}\n\n留言内容：\n${msg}`
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || "提交失败");
+        showToast("留言已送达站长收件箱，感谢反馈！", "success");
+        dom.guestbookForm.reset();
+        dom.gbCharCount.textContent = "0 / 300";
+        closeModalEl(dom.guestbookModal);
+      } catch (err) {
+        showToast(`直投失败：${err.message}，请改用邮件发送`, "error");
+      } finally {
+        dom.gbSubmitBtn.disabled = false;
+        dom.gbSubmitBtn.textContent = "提交留言给站长";
+      }
+      return;
+    }
+
+    // Fallback: Copy formatted content & open mailto
+    const email = (state.site.contactEmail || "admin@example.com").trim();
+    const formatted = `【${type}】\n昵称：${nickname}\n联系方式：${contact}\n内容：${msg}`;
+    await copyToClipboard(formatted);
+    showToast("留言内容已复制，正在打开邮件客户端...", "success");
+    const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`[IPA站留言][${type}] ${nickname}`)}&body=${encodeURIComponent(formatted)}`;
+    window.location.href = mailto;
+    closeModalEl(dom.guestbookModal);
+  }
+
+  // Downloads & Copy
   async function handleChannelDownload(channel) {
     const app = state.apps.find((a) => a.id === state.activeAppId);
     if (!app) return;
@@ -493,11 +653,8 @@
 
     const code = isQuark ? (app.extractCode || "").trim() : "";
     let copied = false;
-    if (code) {
-      copied = await copyToClipboard(code);
-    }
+    if (code) copied = await copyToClipboard(code);
 
-    // Record download count (optimistic + cloud)
     const currentCloud = Number(state.cloudDownloads[app.id]) || 0;
     const res = await analytics.recordAppDownload(app.id, currentCloud);
     state.cloudDownloads[app.id] = res.cloudCount;
@@ -508,7 +665,6 @@
     } else {
       showToast(isQuark ? "正在前往网盘下载页..." : "正在前往 GitHub 官方发布页...", "success");
     }
-
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
@@ -516,7 +672,7 @@
     const app = state.apps.find((a) => a.id === state.activeAppId);
     if (!app || !app.extractCode) return;
     const ok = await copyToClipboard(app.extractCode.trim());
-    showToast(ok ? `提取码 ${app.extractCode.trim()} 已复制` : "复制失败，请手动长按复制", ok ? "success" : "error");
+    showToast(ok ? `提取码 ${app.extractCode.trim()} 已复制` : "复制失败", ok ? "success" : "error");
   }
 
   async function handleCopyLink() {
@@ -525,27 +681,34 @@
     const parts = [`${app.name} (v${app.version})`];
     if (app.quarkUrl && app.quarkUrl.trim()) {
       parts.push(`网盘链接：${app.quarkUrl.trim()}`);
-      if (app.extractCode && app.extractCode.trim()) {
-        parts.push(`提取码：${app.extractCode.trim()}`);
-      }
+      if (app.extractCode && app.extractCode.trim()) parts.push(`提取码：${app.extractCode.trim()}`);
     }
-    if (app.githubUrl && app.githubUrl.trim()) {
-      parts.push(`GitHub：${app.githubUrl.trim()}`);
-    }
+    if (app.githubUrl && app.githubUrl.trim()) parts.push(`GitHub：${app.githubUrl.trim()}`);
     if (parts.length === 1) {
       showToast("暂无可复制的下载链接", "error");
       return;
     }
     const ok = await copyToClipboard(parts.join("\n"));
-    showToast(ok ? "下载链接已复制，可粘贴到浏览器或网盘 App 打开" : "复制失败", ok ? "success" : "error");
+    showToast(ok ? "下载链接已复制，可粘贴到浏览器或网盘打开" : "复制失败", ok ? "success" : "error");
   }
 
   // ========================================================================
-  // Event Binding
+  // Events & Bootstrap
   // ========================================================================
 
   function bindEvents() {
-    // Search input
+    dom.favFilterBtn.addEventListener("click", () => {
+      state.favOnly = !state.favOnly;
+      dom.favFilterBtn.classList.toggle("is-active", state.favOnly);
+      dom.favFilterBtn.setAttribute("aria-pressed", String(state.favOnly));
+      renderCategories();
+      renderAppGrid();
+    });
+
+    dom.openGuestbookBtn.addEventListener("click", () => openGuestbookModal());
+    dom.footerGuestbookBtn.addEventListener("click", () => openGuestbookModal());
+    dom.openAnnounceBtn.addEventListener("click", openAnnounceModal);
+
     dom.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
       dom.clearSearchBtn.hidden = !state.query;
@@ -560,7 +723,6 @@
       renderAppGrid();
     });
 
-    // Sort buttons
     dom.sortBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         state.sort = btn.dataset.sort;
@@ -569,17 +731,21 @@
       });
     });
 
-    // Category tabs
     dom.categoryBar.addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
+      state.favOnly = false;
+      dom.favFilterBtn.classList.remove("is-active");
+      dom.favFilterBtn.setAttribute("aria-pressed", "false");
       state.category = btn.dataset.cat;
       renderCategories();
       renderAppGrid();
     });
 
-    // Reset filters
     dom.resetFiltersBtn.addEventListener("click", () => {
+      state.favOnly = false;
+      dom.favFilterBtn.classList.remove("is-active");
+      dom.favFilterBtn.setAttribute("aria-pressed", "false");
       state.category = "全部";
       state.query = "";
       dom.searchInput.value = "";
@@ -588,10 +754,23 @@
       renderAppGrid();
     });
 
-    // Card click + desktop pointer specular sheen tracking
     dom.appGrid.addEventListener("click", (e) => {
+      const favBtn = e.target.closest("[data-fav-id]");
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFavorite(favBtn.dataset.favId);
+        return;
+      }
       const card = e.target.closest(".ipa-card");
       if (!card) return;
+      openDetailModal(card.dataset.appId);
+    });
+
+    dom.appGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".ipa-card");
+      if (!card || e.target.closest("[data-fav-id]")) return;
+      e.preventDefault();
       openDetailModal(card.dataset.appId);
     });
 
@@ -600,37 +779,61 @@
       const card = e.target.closest(".ipa-card");
       if (!card) return;
       const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty("--mx", `${x.toFixed(1)}%`);
-      card.style.setProperty("--my", `${y.toFixed(1)}%`);
+      card.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+      card.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
     });
 
-    // Modal close triggers
+    // Detail Modal Events
     dom.closeModalBtn.addEventListener("click", closeDetailModal);
-    dom.detailModal.addEventListener("click", (e) => {
-      if (e.target.closest("[data-close-modal='true']")) {
-        closeDetailModal();
-      }
+    dom.modalFavBtn.addEventListener("click", () => toggleFavorite(state.activeAppId));
+    dom.modalReportBtn.addEventListener("click", () => {
+      const app = state.apps.find((a) => a.id === state.activeAppId);
+      const prefill = app ? `涉及软件：${app.name} (v${app.version})\n反馈说明：` : "";
+      closeDetailModal();
+      setTimeout(() => openGuestbookModal("版权 / 侵权联系", prefill), 280);
     });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !dom.detailModal.hidden) {
-        closeDetailModal();
-      }
+    dom.detailModal.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-modal='true']")) closeDetailModal();
     });
 
-    // Modal dock actions
     dom.quarkDownloadBtn.addEventListener("click", () => handleChannelDownload("quark"));
     dom.githubDownloadBtn.addEventListener("click", () => handleChannelDownload("github"));
     dom.copyCodeBtn.addEventListener("click", handleCopyCode);
     dom.copyLinkBtn.addEventListener("click", handleCopyLink);
+
+    // Announcement Modal Events
+    dom.closeAnnounceBtn.addEventListener("click", () => closeAnnounceModal(false));
+    dom.confirmAnnounceBtn.addEventListener("click", () => closeAnnounceModal(true));
+    dom.announceModal.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-announce='true']")) closeAnnounceModal(false);
+    });
+
+    // Guestbook Modal Events
+    dom.closeGuestbookBtn.addEventListener("click", () => closeModalEl(dom.guestbookModal));
+    dom.guestbookModal.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close-guestbook='true']")) closeModalEl(dom.guestbookModal);
+    });
+    dom.gbTypeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.guestbookType = btn.dataset.gbType;
+        dom.gbTypeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      });
+    });
+    dom.gbMessage.addEventListener("input", () => {
+      dom.gbCharCount.textContent = `${dom.gbMessage.value.length} / 300`;
+    });
+    dom.guestbookForm.addEventListener("submit", handleGuestbookSubmit);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!dom.guestbookModal.hidden) closeModalEl(dom.guestbookModal);
+      else if (!dom.announceModal.hidden) closeAnnounceModal(false);
+      else if (!dom.detailModal.hidden) closeDetailModal();
+    });
   }
 
-  // ========================================================================
-  // Bootstrap
-  // ========================================================================
-
   async function init() {
+    loadFavorites();
     bindEvents();
     startHeroTicker();
 
@@ -641,19 +844,16 @@
     renderSiteMeta();
     renderCategories();
     renderAppGrid();
+    maybeShowStartupAnnouncement();
 
-    // Load analytics asynchronously so first paint stays instant
     analytics.trackAndFetchVisits(state.site.baseVisits || 0).then((res) => {
-      const text = analytics.formatNumber(res.totalVisits);
-      if (dom.topVisits) dom.topVisits.textContent = text;
+      if (dom.topVisits) dom.topVisits.textContent = analytics.formatNumber(res.totalVisits);
     });
 
     analytics.fetchAllAppDownloads(state.apps).then((dlMap) => {
       state.cloudDownloads = dlMap;
       state.apps.forEach((app) => updateSingleAppDownloadUI(app.id, false));
-      if (state.sort === "downloads") {
-        renderAppGrid();
-      }
+      if (state.sort === "downloads") renderAppGrid();
     });
   }
 

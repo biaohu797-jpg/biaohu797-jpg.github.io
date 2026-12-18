@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d0806" />
+  <title>安装排障指南 · IPA Glass</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <header class="doc-topbar">
+    <div class="doc-topbar-inner">
+      <a href="../" class="doc-back-btn">← 返回首页</a>
+      <nav class="doc-nav-pills" aria-label="教程切换">
+        <a href="./signing.html" class="doc-nav-pill">自签教程</a>
+        <a href="./troubleshooting.html" class="doc-nav-pill is-active">排障指南</a>
+        <a href="./safety.html" class="doc-nav-pill">安全防坑</a>
+        <a href="../legal.html" class="doc-nav-pill">版权声明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-shell">
+    <article class="doc-article liquid-surface">
+      <div class="doc-header">
+        <span class="doc-badge">教程中心 · 报错排查</span>
+        <h1>iOS 侧载常见报错与排障指南</h1>
+        <p class="doc-lead">遇到「未受信任的开发者」「无法验证完整性」「闪退」「超过 3 个应用上限」？按下面排查清单逐项处理即可快速解决。</p>
+      </div>
+
+      <section class="doc-section">
+        <h2>一、安装与启动阶段常见弹窗</h2>
+        <div class="check-grid">
+          <div class="check-card">
+            <h3>1. 提示「未受信任的开发者」</h3>
+            <p>前往 iPhone <strong>设置 → 通用 → VPN 与设备管理</strong>，在「开发者 App」下找到对应账号/证书，点击「信任」即可正常打开。</p>
+          </div>
+          <div class="check-card">
+            <h3>2. 提示「需要启用开发者模式」</h3>
+            <p>iOS 16 及以上首次侧载后，前往 <strong>设置 → 隐私与安全性</strong>，滑到最底部打开「开发者模式」并按提示重启手机。</p>
+          </div>
+          <div class="check-card">
+            <h3>3. 提示「无法验证其完整性」</h3>
+            <p>常见于：① 7 天免费自签已过期；② 使用的企业证书已被苹果吊销；③ 系统版本低于 IPA 最低要求。请重新签名或更换有效证书。</p>
+          </div>
+          <div class="check-card">
+            <h3>4. 提示「最多安装 3 个应用 / App IDs 上限」</h3>
+            <p>免费个人 Apple ID 限制同设备最多激活 3 个侧载 App（含 SideStore 本身），且 7 天内最多注册 10 个 App ID。推荐使用 <strong>LiveContainer</strong> 突破数量限制。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>二、打开闪退 / 无法安装排查</h2>
+        <ul>
+          <li><strong>检查是否为「仅限巨魔」专用包：</strong>部分高权限工具（如 Filza Root、TrollFools）使用了系统私有权限，普通 7 天自签安装后必然闪退，必须在 TrollStore 环境下安装。</li>
+          <li><strong>检查文件后缀是否被篡改：</strong>部分网盘下载后会自动变成 <code>.ipa.zip</code> 或 <code>.zip</code>，在「文件」App 长按重命名改回 <code>.ipa</code> 再导入签名工具。</li>
+          <li><strong>设备存储空间不足：</strong>签名过程需要解包并重新打包 IPA，建议手机至少保留安装包体积 <strong>3 倍以上</strong>的可用空间。</li>
+          <li><strong>关闭代理或检查本地 VPN：</strong>SideStore 续签时必须开启它专用的本地回环 VPN（如 StosVPN），同时暂时关闭其他冲突的代理工具。</li>
+        </ul>
+      </section>
+
+      <section class="doc-section">
+        <h2>三、链接失效或找不到资源怎么办？</h2>
+        <p>由于夸克网盘公开分享链接存在和谐或过期可能，如遇到网盘链接失效、提取码错误或文件版本过旧，欢迎回到首页点击顶部「<strong>留言板</strong>」，选择「链接失效反馈」告诉站长，我会尽快核实补链！</p>
+      </section>
+    </article>
+
+    <footer class="doc-footer-links">
+      <a href="./signing.html">← 上一篇：自签教程</a>
+      <span>·</span>
+      <a href="./safety.html">下一篇：侧载安全与防坑指南 →</a>
+      <span>·</span>
+      <a href="../">返回首页</a>
+    </footer>
+  </main>
+</body>
+</html>

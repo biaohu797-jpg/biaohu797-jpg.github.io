@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#05070e" />
+  <meta name="theme-color" content="#0d0806" />
   <title>管理后台 · IPA Glass</title>
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
   <link rel="stylesheet" href="./css/tokens.css" />
@@ -175,12 +175,36 @@
             <input id="setSiteTagline" type="text" placeholder="例如：iOS 侧载精选库 · 夸克网盘直连分发" />
           </label>
           <label class="field">
-            <span>顶部公告栏（留空则前台自动隐藏公告条）</span>
-            <textarea id="setSiteNotice" rows="3" placeholder="输入通知、下载提示或交流群信息..."></textarea>
+            <span>顶部简介与安全提示</span>
+            <textarea id="setSiteNotice" rows="3" placeholder="输入来源说明、安全提醒..."></textarea>
           </label>
           <label class="field">
-            <span>全站访问量初始基数（总展示 = 初始基数 + 云端真实访问量）</span>
-            <input id="setBaseVisits" type="number" min="0" step="1" value="0" />
+            <span>页脚底部免责声明文字（直接修改前台最底部的文字）</span>
+            <textarea id="setFooterNote" rows="2" placeholder="本站所有资源均整理自开源社区及网络公开分享，请于下载后 24 小时内删除..."></textarea>
+          </label>
+          <div class="form-row-2">
+            <label class="field">
+              <span>站长联系 / 侵权下架邮箱（同步显示在版权页与留言板）</span>
+              <input id="setContactEmail" type="email" placeholder="例如：yourname@qq.com" />
+            </label>
+            <label class="field">
+              <span>留言板 Web3Forms Key（选填，留空则自动唤起邮件）</span>
+              <input id="setWeb3FormsKey" type="text" placeholder="前往 web3forms.com 免费获取" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span>首次弹窗公告版本号（改版本号会让访客重新看到公告）</span>
+              <input id="setAnnounceVersion" type="text" placeholder="例如：v2.0" />
+            </label>
+            <label class="field">
+              <span>全站访问量初始基数</span>
+              <input id="setBaseVisits" type="number" min="0" step="1" value="0" />
+            </label>
+          </div>
+          <label class="field">
+            <span>首次访问弹窗公告正文（留空则不弹出）</span>
+            <textarea id="setAnnounceText" rows="5" placeholder="输入公益免费声明、安全警示、24 小时删除及侵权下架承诺..."></textarea>
           </label>
           <div class="form-actions-end">
             <button type="submit" class="primary-btn compact-btn">应用到待发布配置</button>
@@ -322,6 +346,11 @@
             <button type="button" data-tag="已解锁">+ 已解锁</button>
             <button type="button" data-tag="开源纯净">+ 开源纯净</button>
           </div>
+        </label>
+
+        <label class="field">
+          <span>单软件安全 / 适配警示条（选填，会在详情弹窗顶部醒目高亮提醒）</span>
+          <input id="editWarning" type="text" placeholder="例如：❗仅限巨魔安装，或：⚠️ 第三方搬运包，切勿登录重要账号" />
         </label>
 
         <label class="field">

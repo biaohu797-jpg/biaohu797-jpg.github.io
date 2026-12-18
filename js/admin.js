@@ -67,6 +67,11 @@
     setSiteTitle: document.getElementById("setSiteTitle"),
     setSiteTagline: document.getElementById("setSiteTagline"),
     setSiteNotice: document.getElementById("setSiteNotice"),
+    setFooterNote: document.getElementById("setFooterNote"),
+    setContactEmail: document.getElementById("setContactEmail"),
+    setWeb3FormsKey: document.getElementById("setWeb3FormsKey"),
+    setAnnounceVersion: document.getElementById("setAnnounceVersion"),
+    setAnnounceText: document.getElementById("setAnnounceText"),
     setBaseVisits: document.getElementById("setBaseVisits"),
 
     copyJsonBtn: document.getElementById("copyJsonBtn"),
@@ -99,6 +104,7 @@
     editExtractCode: document.getElementById("editExtractCode"),
     editGithubUrl: document.getElementById("editGithubUrl"),
     editTags: document.getElementById("editTags"),
+    editWarning: document.getElementById("editWarning"),
     editDescription: document.getElementById("editDescription"),
     editChangelog: document.getElementById("editChangelog"),
     editUpdatedAt: document.getElementById("editUpdatedAt"),
@@ -356,6 +362,11 @@
     dom.setSiteTitle.value = state.data.site.title || "";
     dom.setSiteTagline.value = state.data.site.tagline || "";
     dom.setSiteNotice.value = state.data.site.notice || "";
+    if (dom.setFooterNote) dom.setFooterNote.value = state.data.site.footerNote || "";
+    if (dom.setContactEmail) dom.setContactEmail.value = state.data.site.contactEmail || "";
+    if (dom.setWeb3FormsKey) dom.setWeb3FormsKey.value = state.data.site.guestbookWeb3FormsKey || "";
+    if (dom.setAnnounceVersion) dom.setAnnounceVersion.value = state.data.site.announcementVersion || "v2.0";
+    if (dom.setAnnounceText) dom.setAnnounceText.value = state.data.site.announcementText || "";
     dom.setBaseVisits.value = String(Number(state.data.site.baseVisits) || 0);
   }
 
@@ -496,6 +507,7 @@
       dom.editExtractCode.value = app.extractCode || "";
       dom.editGithubUrl.value = app.githubUrl || "";
       dom.editTags.value = Array.isArray(app.tags) ? app.tags.join(", ") : "";
+      if (dom.editWarning) dom.editWarning.value = app.warning || "";
       dom.editDescription.value = app.description || "";
       dom.editChangelog.value = app.changelog || "";
       dom.editUpdatedAt.value = app.updatedAt || todayIso();
@@ -517,6 +529,7 @@
       dom.editExtractCode.value = "";
       dom.editGithubUrl.value = "";
       dom.editTags.value = "巨魔 TrollStore, 自签推荐";
+      if (dom.editWarning) dom.editWarning.value = "";
       dom.editDescription.value = "";
       dom.editChangelog.value = "";
       dom.editUpdatedAt.value = todayIso();
@@ -816,6 +829,11 @@
         title: dom.setSiteTitle.value.trim() || config.defaultSiteTitle,
         tagline: dom.setSiteTagline.value.trim(),
         notice: dom.setSiteNotice.value.trim(),
+        footerNote: dom.setFooterNote ? dom.setFooterNote.value.trim() : "",
+        contactEmail: dom.setContactEmail ? dom.setContactEmail.value.trim() : "",
+        guestbookWeb3FormsKey: dom.setWeb3FormsKey ? dom.setWeb3FormsKey.value.trim() : "",
+        announcementVersion: dom.setAnnounceVersion ? dom.setAnnounceVersion.value.trim() : "v2.0",
+        announcementText: dom.setAnnounceText ? dom.setAnnounceText.value.trim() : "",
         baseVisits: Math.max(0, Number(dom.setBaseVisits.value) || 0)
       };
       setDirty(true);
@@ -1012,6 +1030,7 @@
         iosMin: dom.editIosMin.value.trim() || "iOS 14.0+",
         category: dom.editCategory.value.trim() || "系统实用",
         tags,
+        warning: dom.editWarning ? dom.editWarning.value.trim() : "",
         icon: iconUrl,
         accent: state.selectedAccent,
         description: dom.editDescription.value.trim(),
