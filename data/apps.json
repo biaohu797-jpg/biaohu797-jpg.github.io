@@ -30,7 +30,7 @@
         "#3b82f6",
         "#1d4ed8"
       ],
-      "description": "IPADN 是一款专为 iOS / iPadOS 设计的 App Store 应用检索与历史版本下载工具，支持按区服搜索应用、拉取历史旧版或已下架 IPA 安装包。\n\n说明：GitHub 开源仓库（mengangs/ipadn）已归档于 v2.3.5，后续版本由作者在自有渠道维护；如已自备最新版 IPA 可在后台补充夸克网盘直链。",
+      "description": "IPADN 是一款专为 iOS / iPadOS 设计的 App Store 应用检索与历史版本下载工具，支持按区服搜索应用、拉取历史旧版或已下架 IPA 安装包。\n\n说明：GitHub 开源仓库（mengangs/ipadn）已归档于 v2.3.5，后续版本由作者在自有渠道维护。",
       "changelog": "GitHub 开源归档版 v2.3.5，支持巨魔 TrollStore 或常规自签安装。",
       "githubUrl": "https://github.com/mengangs/ipadn",
       "quarkUrl": "",
@@ -112,10 +112,10 @@
         "官方开源"
       ],
       "warning": "仅限直板 iPhone；依赖沙盒数据层配置，跨大版本升级可能失效，开启前建议留意兼容说明，支持一键还原。",
-      "icon": "./assets/icons/glasshelper.svg",
+      "icon": "./assets/icons/liquid-glass-helper.png",
       "accent": [
-        "#38bdf8",
-        "#818cf8"
+        "#0ea5e9",
+        "#38bdf8"
       ],
       "description": "基于开源项目 LiquidGlassHelper（同类参考 PIE-xu/WCDuoGlass）的液态玻璃辅助工具，无需重签名或注入动态库，通过修改本地实验缓存帮助直板 iPhone 为多款主流 App 开启苹果原生风格的半透明液态玻璃视觉效果。\n\n支持按应用独立开关，并可随时一键还原默认界面。",
       "changelog": "扩展主流应用液态玻璃开关适配与一键恢复功能。",
@@ -129,23 +129,24 @@
     },
     {
       "id": "launcshield-ios",
-      "name": "LauncShield",
-      "subtitle": "iOS 应用启动防护 / 辅助工具（待站长补充网盘直链）",
+      "name": "LaunchShield",
+      "subtitle": "去开屏广告神器 · 缓存清零并冻结 · 可还原可守护",
       "version": "1.0",
-      "size": "待补充",
+      "size": "IPA",
       "iosMin": "iOS 15.0+",
       "category": "系统实用",
       "tags": [
-        "网盘分享",
-        "侧载工具"
+        "去开屏广告",
+        "可还原守护",
+        "自签 / 证书"
       ],
-      "warning": "GitHub 暂未查到公开开源仓库，安装第三方搬运包前请自行甄别安全风险。",
-      "icon": "./assets/icons/launcshield.svg",
+      "warning": "证书签名可直接安装使用；免费 Apple ID 需经 SideStore 或 LiveContainer 安装。",
+      "icon": "./assets/icons/launchshield.png",
       "accent": [
-        "#f97316",
-        "#b91c1c"
+        "#374151",
+        "#111827"
       ],
-      "description": "已为你预建好应用卡片与专属图标。\n\n说明：经检索 GitHub 暂无对应的 iOS 开源发布页，站长可直接在管理后台（admin.html）编辑本条目，补充夸克网盘分享链接、提取码及详细功能介绍。",
+      "description": "去开屏广告：找出各 App 缓存的开屏广告素材，备份后清零并冻结，开屏不再弹广告；可还原、可守护。\n\n安装方式：证书签名直接用，免费 ID 经 SideStore、LiveContainer 装可用。",
       "changelog": "",
       "githubUrl": "",
       "quarkUrl": "",
@@ -174,7 +175,7 @@
         "#22d3ee",
         "#2563eb"
       ],
-      "description": "由 opa334 开源维护的 iOS 永久签名安装器，支持在符合版本范围的 iPhone / iPad 上永久安装任意 IPA，摆脱免费 Apple ID 7 天掉签与 3 个应用数量限制，支持任意权限扩展。\n\n来源：GitHub 官方开源发布页（opa334/TrollStore），站长亦可在后台同步补充夸克网盘搬运链接。",
+      "description": "由 opa334 开源维护的 iOS 永久签名安装器，支持在符合版本范围的 iPhone / iPad 上永久安装任意 IPA，摆脱免费 Apple ID 7 天掉签与 3 个应用数量限制，支持任意权限扩展。\n\n来源：GitHub 官方开源发布页（opa334/TrollStore）。",
       "changelog": "持续维护版本，请在 GitHub Releases 中根据对应系统版本选择 TrollHelper / TrollInstallerX 安装包。",
       "githubUrl": "https://github.com/opa334/TrollStore/releases",
       "quarkUrl": "",
