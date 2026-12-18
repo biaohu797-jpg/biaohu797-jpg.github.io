@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Shield + Rocket/Launch Bolt -->
+  <path d="M64 24L96 36V62C96 82 82 96 64 104C46 96 32 82 32 62V36L64 24Z" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M67 44L51 66H64L61 84L77 62H64L67 44Z" fill="#ffffff"/>
+</svg>

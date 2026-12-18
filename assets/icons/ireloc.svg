@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6"/>
+      <stop offset="55%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- GPS Location Pin + Radar Ring -->
+  <circle cx="64" cy="90" r="22" fill="#ffffff" fill-opacity="0.16" stroke="#99f6e4" stroke-width="4"/>
+  <path d="M64 26C48.5 26 36 38.5 36 54C36 74 64 96 64 96C64 96 92 74 92 54C92 38.5 79.5 26 64 26Z" fill="#ffffff" fill-opacity="0.24" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="64" cy="54" r="10" fill="#ffffff"/>
+</svg>

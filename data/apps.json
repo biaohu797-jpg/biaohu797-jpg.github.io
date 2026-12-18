@@ -12,6 +12,150 @@
   },
   "apps": [
     {
+      "id": "ipadn-downloader",
+      "name": "IPADN 历史版本下载",
+      "subtitle": "检索并下载 App Store 历史旧版与已下架应用 IPA",
+      "version": "2.3.5",
+      "size": "14.2 MB",
+      "iosMin": "iOS 14.0+",
+      "category": "系统实用",
+      "tags": [
+        "历史旧版",
+        "IPA下载",
+        "开源归档"
+      ],
+      "warning": "作者声明无任何独立官网（谨防仿冒站），涉及 Apple ID 登录请务必确认来源并使用备用小号！",
+      "icon": "./assets/icons/ipadn.svg",
+      "accent": [
+        "#3b82f6",
+        "#1d4ed8"
+      ],
+      "description": "IPADN 是一款专为 iOS / iPadOS 设计的 App Store 应用检索与历史版本下载工具，支持按区服搜索应用、拉取历史旧版或已下架 IPA 安装包。\n\n说明：GitHub 开源仓库（mengangs/ipadn）已归档于 v2.3.5，后续版本由作者在自有渠道维护；如已自备最新版 IPA 可在后台补充夸克网盘直链。",
+      "changelog": "GitHub 开源归档版 v2.3.5，支持巨魔 TrollStore 或常规自签安装。",
+      "githubUrl": "https://github.com/mengangs/ipadn",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 186
+    },
+    {
+      "id": "ireloc-gps",
+      "name": "iReloc 定位模拟",
+      "subtitle": "免越狱免电脑 · 外设级本机虚拟定位测试工具",
+      "version": "1.10",
+      "size": "11.6 MB",
+      "iosMin": "iOS 16.0+",
+      "category": "极客效率",
+      "tags": [
+        "虚拟定位",
+        "免电脑",
+        "官方开源"
+      ],
+      "warning": "仅限开发者定位调试与学习研究使用；若 Safari 直接下载 GitHub 大文件损坏，建议改用网盘或电脑下载。",
+      "icon": "./assets/icons/ireloc.svg",
+      "accent": [
+        "#14b8a6",
+        "#0f766e"
+      ],
+      "description": "基于开源项目 copymuse/iReloc 打造的 iOS / iPadOS 本机外设级定位模拟工具。无需一直连接电脑，也无需复杂配对文件或本地 VPN，通过系统 CoreAccessories 模拟外设 GPS 报文输出。\n\n完美支持 TrollStore 巨魔永久安装，也支持 SideStore / AltStore 等自签方式。",
+      "changelog": "v1.10：优化 iOS 16+ 外设定位连接稳定性与坐标刷新体验。",
+      "githubUrl": "https://github.com/copymuse/iReloc/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 243
+    },
+    {
+      "id": "coda-ios-music",
+      "name": "Coda-iOS 音乐客户端",
+      "subtitle": "原生 SwiftUI 多平台聚合音乐播放器 · 同步歌词与 Cover Flow",
+      "version": "Latest",
+      "size": "26.4 MB",
+      "iosMin": "iOS 16.0+",
+      "category": "影音阅读",
+      "tags": [
+        "SwiftUI原生",
+        "多源聚合",
+        "官方开源"
+      ],
+      "warning": "开源播放器客户端，请遵守各音乐平台使用条款，支持 AltStore / SideStore 源自动更新。",
+      "icon": "./assets/icons/coda.svg",
+      "accent": [
+        "#fb7185",
+        "#e11d48"
+      ],
+      "description": "由 Wow-CaiCai 开源的跨平台原生 SwiftUI 音乐客户端（iOS / iPadOS / macOS），界面精致流畅，聚合多平台曲库检索、支持逐字同步歌词、歌词翻译以及经典 Cover Flow 视觉浏览。\n\n官方 GitHub Releases 直接提供未签名 IPA，支持巨魔或自签安装。",
+      "changelog": "持续更新中，可在 GitHub Releases 下载最新未签名 IPA 安装包。",
+      "githubUrl": "https://github.com/Wow-CaiCai/Coda/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 312
+    },
+    {
+      "id": "liquid-glass-helper",
+      "name": "玻璃助手",
+      "subtitle": "免越狱数据层开启直板 iPhone 原生液态玻璃界面效果",
+      "version": "Latest",
+      "size": "9.8 MB",
+      "iosMin": "iOS 17.0+",
+      "category": "系统实用",
+      "tags": [
+        "液态玻璃",
+        "界面美化",
+        "官方开源"
+      ],
+      "warning": "仅限直板 iPhone；依赖沙盒数据层配置，跨大版本升级可能失效，开启前建议留意兼容说明，支持一键还原。",
+      "icon": "./assets/icons/glasshelper.svg",
+      "accent": [
+        "#38bdf8",
+        "#818cf8"
+      ],
+      "description": "基于开源项目 LiquidGlassHelper（同类参考 PIE-xu/WCDuoGlass）的液态玻璃辅助工具，无需重签名或注入动态库，通过修改本地实验缓存帮助直板 iPhone 为多款主流 App 开启苹果原生风格的半透明液态玻璃视觉效果。\n\n支持按应用独立开关，并可随时一键还原默认界面。",
+      "changelog": "扩展主流应用液态玻璃开关适配与一键恢复功能。",
+      "githubUrl": "https://github.com/zhosix/LiquidGlassHelper/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 278
+    },
+    {
+      "id": "launcshield-ios",
+      "name": "LauncShield",
+      "subtitle": "iOS 应用启动防护 / 辅助工具（待站长补充网盘直链）",
+      "version": "1.0",
+      "size": "待补充",
+      "iosMin": "iOS 15.0+",
+      "category": "系统实用",
+      "tags": [
+        "网盘分享",
+        "侧载工具"
+      ],
+      "warning": "GitHub 暂未查到公开开源仓库，安装第三方搬运包前请自行甄别安全风险。",
+      "icon": "./assets/icons/launcshield.svg",
+      "accent": [
+        "#f97316",
+        "#b91c1c"
+      ],
+      "description": "已为你预建好应用卡片与专属图标。\n\n说明：经检索 GitHub 暂无对应的 iOS 开源发布页，站长可直接在管理后台（admin.html）编辑本条目，补充夸克网盘分享链接、提取码及详细功能介绍。",
+      "changelog": "",
+      "githubUrl": "",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 0
+    },
+    {
       "id": "trollstore-official",
       "name": "TrollStore 巨魔助手",
       "subtitle": "基于 CoreTrust 漏洞的永久免签神器 · 无需 7 天续签",
