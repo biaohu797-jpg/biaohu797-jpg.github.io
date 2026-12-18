@@ -336,6 +336,9 @@
     if (dom.footerNote && state.site.footerNote && state.site.footerNote.trim()) {
       dom.footerNote.textContent = state.site.footerNote.trim();
     }
+    if (dom.topVisits) {
+      dom.topVisits.textContent = analytics.formatNumber(state.site.baseVisits || 0);
+    }
     updateTotalDownloadsDisplay();
   }
 
