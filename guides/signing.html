@@ -85,11 +85,19 @@
       </section>
 
       <section class="doc-section">
-        <h2>二、方式 A：TrollStore 巨魔永久免签（符合版本首选）</h2>
+        <h2>二、方式 A：TrollInstallerX + TrollStore 巨魔完整安装教程（符合版本首选）</h2>
+        <div class="callout">
+          <strong>重要前置说明：为什么必须先装 TrollInstallerX？</strong>
+          <p><strong>TrollStore 巨魔助手</strong>本身不能直接安装，必须先借助官方安装器 <strong>TrollInstallerX</strong> 将 TrollStore 本体与持久性助手写入系统后才能生效！</p>
+        </div>
         <ol>
-          <li>先在「设置 → 通用 → 关于本机」确认系统在 <strong>iOS 14.0 ~ 16.6.1 或 17.0</strong> 区间内。</li>
-          <li>通过 TrollInstallerX 或官方指引完成巨魔安装并注入持久性助手（如「提示」App）。</li>
-          <li>在夸克网盘或 GitHub 下载 IPA 后，点击右上角分享按钮 → 选择「用 TrollStore 打开」即可 1 秒永久安装。</li>
+          <li><strong>核对系统版本：</strong>前往「设置 → 通用 → 关于本机」，确认系统在 <strong>iOS 14.0 ~ 16.6.1</strong> 范围内（iOS 17.0 需参考官方单独引导方案；iOS 16.7.x 及 17.0.1 以上不支持巨魔，请看下方方式 B）。</li>
+          <li><strong>下载并自签 TrollInstallerX：</strong>在本站下载 <code>TrollInstallerX.ipa</code>，使用电脑端 <strong>Sideloadly</strong>、<strong>爱思助手</strong> 或 <strong>AltServer</strong>（用备用 Apple ID）将其签名安装到手机桌面。</li>
+          <li><strong>信任证书与开启开发者模式：</strong>手机打开「设置 → 通用 → VPN 与设备管理」信任刚签名的证书；iOS 16+ 需在「设置 → 隐私与安全性」最底部打开<strong>开发者模式</strong>并重启。</li>
+          <li><strong>一键安装 TrollStore：</strong>打开桌面上的 <strong>TrollInstallerX</strong>，点击底部 <strong>Install TrollStore</strong> 按钮（工具会自动按机型选择直装或间接模式）。</li>
+          <li><strong>选择持久性助手（非常关键）：</strong>按弹窗提示选择一个平时不常用的苹果自带系统 App 作为「持久性助手（Persistence Helper）」，最推荐选择系统自带的 <strong>「提示（Tips）」</strong> App。</li>
+          <li><strong>完成初始化与安装 ldid：</strong>返回桌面打开新出现的 <strong>TrollStore</strong>（若没出现，打开刚选的「提示」App 点击 <code>Install TrollStore</code>）。进入 TrollStore → Settings，点击 <strong>Install ldid</strong>（需保持网络通畅）并确认 Persistence Helper 已绑定。</li>
+          <li><strong>永久免签装 IPA & 清理安装器：</strong>初始化完成后即可卸载桌面上的 TrollInstallerX；此后在夸克网盘或 GitHub 下载任意 IPA，点分享 →「用 TrollStore 打开」即可 1 秒永久安装。若日后重启手机出现巨魔 App 闪退，只需打开「提示」App 点一下 <strong>Refresh App Registrations</strong> 刷新图标缓存即可秒恢复。</li>
         </ol>
       </section>
 

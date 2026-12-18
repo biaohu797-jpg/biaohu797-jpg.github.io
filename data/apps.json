@@ -12,6 +12,151 @@
   },
   "apps": [
     {
+      "id": "trollinstallerx",
+      "name": "TrollInstallerX 巨魔安装器",
+      "subtitle": "官方通用 TrollStore 一键安装器 · 支持 iOS 14.0 - 16.6.1",
+      "version": "Latest",
+      "size": "12.4 MB",
+      "iosMin": "iOS 14-16.6.1",
+      "category": "签名工具",
+      "tags": [
+        "巨魔安装器",
+        "必装前置",
+        "官方开源"
+      ],
+      "warning": "必须先通过本安装器部署 TrollStore 本体与持久性助手，之后才能使用巨魔永久免签。支持 iOS 14.0 - 16.6.1（arm64 / arm64e 全设备）。",
+      "icon": "./assets/icons/trollinstallerx.png",
+      "accent": [
+        "#0ea5e9",
+        "#2563eb"
+      ],
+      "description": "TrollInstallerX 是目前最稳定、速度最快的官方通用 TrollStore 巨魔安装器，支持 iOS 14.0 – 16.6.1 全系设备（arm64 与 arm64e）。\n\n配合本站「TrollStore 巨魔助手」使用：首次安装巨魔前，需先通过电脑自签将本安装器装到手机，点击 Install TrollStore 并选择系统自带应用（如「提示」）作为持久性助手即可几秒内完成部署。\n\n详细图文步骤请点击页面顶部或底部的「自签教程」查看巨魔安装完整指南。",
+      "changelog": "自动识别设备架构与系统版本，智能选用 Direct Install 直装或 Indirect Install 间接模式。",
+      "githubUrl": "https://github.com/alfiecg24/TrollInstallerX/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 368
+    },
+    {
+      "id": "facet-ios",
+      "name": "Facet 系统定制工具",
+      "subtitle": "Apple 钱包卡面、桌面图标、应用角标、状态栏与控制中心定制",
+      "version": "Latest",
+      "size": "16.8 MB",
+      "iosMin": "iOS 16.0+",
+      "category": "系统实用",
+      "tags": [
+        "钱包卡面",
+        "美化定制",
+        "官方开源"
+      ],
+      "warning": "支持 iOS 16.0 – 27.3 RC；修改钱包卡面或系统样式前工具会自动备份，建议先确认备份正常再应用修改。",
+      "icon": "./assets/icons/facet.png",
+      "accent": [
+        "#6366f1",
+        "#ec4899"
+      ],
+      "description": "由 huamidev 开源开发的 iOS 深度系统个性化定制工具（支持 iOS 16.0–27.3 RC），集成多项高颜值实用美化功能：\n\n• Apple 钱包卡面：支持交互式拖拽与双指缩放裁切（1536×969），内置自动备份、历史记录与一键还原；\n• 桌面与角标定制：自定义替换任意应用图标、修改应用小红点角标为任意数字或文字、一键清空角标；\n• 系统增强开关：状态栏自定义覆写、相机开关、通话录音提示音、快捷指令与控制中心小组件定制。",
+      "changelog": "持续更新支持至 iOS 27.3 RC，提供中英文双语界面。",
+      "githubUrl": "https://github.com/huami1314/Facet/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 294
+    },
+    {
+      "id": "wqfiles-zh",
+      "name": "WQFiles 文件管理（汉化版）",
+      "subtitle": "免越狱文件浏览器、应用数据备份与缓存清理 · 简体中文汉化",
+      "version": "0.7 汉化",
+      "size": "15.6 MB",
+      "iosMin": "iOS 15.0+",
+      "category": "系统实用",
+      "tags": [
+        "免越狱文件管理",
+        "简体中文",
+        "数据备份"
+      ],
+      "warning": "原版由 kolbicz 开源（支持 iOS 15–27 免越狱沙盒访问），本下载链接指向 DashBear 提供的简体中文汉化版发布页；高版本系统请留意对应签名权限要求。",
+      "icon": "./assets/icons/wqfiles.png",
+      "accent": [
+        "#1e8fc7",
+        "#0284c7"
+      ],
+      "description": "WQFiles（Worse Query Files）是一款免越狱、无需内核漏洞的 iOS 文件浏览器、应用数据管理器与缓存清理神器（原版支持 iOS 15 至 iOS 27，基于 worse_query / hotd0g 沙盒访问方案）。\n\n核心功能：容器分类浏览、文件导入分享与重命名、应用数据备份/恢复/清空、缓存与崩溃日志清理，以及内置 Plist 属性列表编辑器、文本编辑与十六进制查看器。\n\n本条目提供由 DashBear 整理的简体中文汉化版（涵盖 481 条核心界面译文），原版开源仓库：github.com/kolbicz/WQFiles。",
+      "changelog": "基于 WQFiles v0.7 汉化，覆盖主界面、容器导航、备份恢复、清理与各类编辑器文案。",
+      "githubUrl": "https://github.com/DashBear/WQFiles-zh-CN/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 256
+    },
+    {
+      "id": "localdevvpn",
+      "name": "LocalDevVPN 本地回环",
+      "subtitle": "iOS 本机隔离回环 VPN 隧道 · 配合 SideStore / 本地调试使用",
+      "version": "1.1.6 / 1.3.0",
+      "size": "12.0 MB",
+      "iosMin": "iOS 15.0+",
+      "category": "极客效率",
+      "tags": [
+        "本地VPN",
+        "SideStore伴侣",
+        "官方开源"
+      ],
+      "warning": "⚠️ 兼容性提醒：网盘同步提供 v1.3.0 版本，但部分手机型号或系统版本可能出现无法开启、连接闪断或无法正常使用的情况；如 v1.3.0 不可用，请改用 GitHub 的 v1.1.6-custom 定制版或 StosVPN 替代。",
+      "icon": "./assets/icons/localdevvpn.png",
+      "accent": [
+        "#10b981",
+        "#0ea5e9"
+      ],
+      "description": "LocalDevVPN 是一款专为 iOS 开发者与侧载用户打造的本机回环 VPN 工具，在设备本地创建安全隔离的虚拟网络接口，流量完全不经过任何外部服务器。\n\n支持自定义设备 IP、隧道 IP 与子网掩码、一键启停、启动自动连接及详细排错日志；GitHub 定制版（v1.1.6-custom）特别修复了 iOS 26.4+ lockdown 子网检测的 /32 路由问题。\n\n【版本差异与可能无法使用说明】\n网盘中提供较新的 v1.3.0 版本，但受机型与系统差异影响，部分手机安装 v1.3.0 后可能出现无法启动隧道或完全无法使用的情况。若遇到此问题，请直接切换下载 GitHub 页面的 v1.1.6-custom 兼容版。",
+      "changelog": "v1.1.6-custom：修复高版本系统 /32 对等路由检测问题；网盘另备 v1.3.0 供按机型实测选用。",
+      "githubUrl": "https://github.com/SiamSadik/LocalDevVPN/releases/tag/v1.1.6-custom",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 219
+    },
+    {
+      "id": "hongguo-short-drama",
+      "name": "红果短剧",
+      "subtitle": "免广告 · 解锁会员体验 · 海量热门竖屏短剧流畅连播",
+      "version": "7.4.9",
+      "size": "IPA",
+      "iosMin": "iOS 14.0+",
+      "category": "影音阅读",
+      "tags": [
+        "免广告",
+        "解锁会员",
+        "竖屏短剧"
+      ],
+      "warning": "第三方网盘分享版本，请勿登录个人主力账号或涉及资金的账号；仅作学习体验交流，请于下载后 24 小时内删除并支持正版。",
+      "icon": "./assets/icons/hongguo-drama.png",
+      "accent": [
+        "#ef4444",
+        "#f97316"
+      ],
+      "description": "热门竖屏短剧聚合应用，涵盖都市热血、甜宠言情、悬疑反转、古装逆袭、家庭伦理等多品类剧集，支持选集连播、倍速播放与清晰度切换。\n\n本分享版本特点：去除开屏与剧集插屏广告、解锁会员观看体验，刷剧过程更清爽连贯，支持巨魔 TrollStore 或自签安装。",
+      "changelog": "精简冗余广告提示，优化竖屏滑动切换流畅度。",
+      "githubUrl": "",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-19",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 345
+    },
+    {
       "id": "ipadn-downloader",
       "name": "IPADN 历史版本下载",
       "subtitle": "检索并下载 App Store 历史旧版与已下架应用 IPA",
