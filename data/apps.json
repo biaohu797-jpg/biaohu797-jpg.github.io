@@ -1,9 +1,9 @@
 {
   "site": {
     "title": "IPA Glass",
-    "tagline": "iOS 侧载精选库 · 开源与网盘索引",
-    "notice": "本站收录的 IPA 均整理自开源社区与互联网公开网盘搬运分享，仅供学习与技术交流。安装前请自行甄别安全风险，重要账号切勿随意登录；如涉及版权侵权请联系站长 24 小时内删除。",
-    "footerNote": "本站所有资源均整理自开源社区及网络公开分享，仅作学习交流，请于下载后 24 小时内删除，支持正版。如涉侵权请联系删除。",
+    "tagline": "iOS 侧载分享",
+    "notice": "本站收录的 IPA 均整理自开源社区与网络搬运分享，仅供学习与技术交流。安装前请自行甄别来源安全，重要账号请谨慎登录；每款软件均支持 GitHub 官方源与网盘双下载通道。",
+    "footerNote": "本站仅作 iOS 侧载技术交流与网盘索引，所有资源均来源于网络，请于下载后 24 小时内删除，如涉侵权请联系删除。",
     "contactEmail": "admin@example.com",
     "guestbookWeb3FormsKey": "",
     "announcementVersion": "v2.0",
@@ -19,10 +19,17 @@
       "size": "4.8 MB",
       "iosMin": "iOS 14-17",
       "category": "签名工具",
-      "tags": ["巨魔核心", "永久免签", "官方开源"],
+      "tags": [
+        "巨魔核心",
+        "永久免签",
+        "官方开源"
+      ],
       "warning": "仅支持 iOS 14.0 - 17.0（不含 16.7.x），高版本系统请改用 SideStore 自签。",
       "icon": "./assets/icons/trollstore.svg",
-      "accent": ["#22d3ee", "#2563eb"],
+      "accent": [
+        "#22d3ee",
+        "#2563eb"
+      ],
       "description": "由 opa334 开源维护的 iOS 永久签名安装器，支持在符合版本范围的 iPhone / iPad 上永久安装任意 IPA，摆脱免费 Apple ID 7 天掉签与 3 个应用数量限制，支持任意权限扩展。\n\n来源：GitHub 官方开源发布页（opa334/TrollStore），站长亦可在后台同步补充夸克网盘搬运链接。",
       "changelog": "持续维护版本，请在 GitHub Releases 中根据对应系统版本选择 TrollHelper / TrollInstallerX 安装包。",
       "githubUrl": "https://github.com/opa334/TrollStore/releases",
@@ -41,10 +48,17 @@
       "size": "18.5 MB",
       "iosMin": "iOS 15.0+",
       "category": "签名工具",
-      "tags": ["突破3应用限制", "自签必备", "官方开源"],
+      "tags": [
+        "突破3应用限制",
+        "自签必备",
+        "官方开源"
+      ],
       "warning": "容器内仅支持安装未加密（砸壳）IPA，建议搭配 SideStore 无线续签。",
       "icon": "./assets/icons/livecontainer.svg",
-      "accent": ["#38bdf8", "#6366f1"],
+      "accent": [
+        "#38bdf8",
+        "#6366f1"
+      ],
       "description": "近年来 iOS 侧载圈最火的开源神器！只需占用 1 个自签应用槽位，即可在容器内部署并启动多个未加密的 IPA 应用，支持多开、后台切换及与 SideStore 联动免电脑续签。\n\n提示：Releases 中提供标准版及内置 SideStore 的二合一打包版。",
       "changelog": "支持 iOS 16+ 多任务同时运行多个容器内应用，建议搭配 SideStore 使用。",
       "githubUrl": "https://github.com/LiveContainer/LiveContainer/releases",
@@ -63,10 +77,17 @@
       "size": "32.6 MB",
       "iosMin": "iOS 14.0+",
       "category": "签名工具",
-      "tags": ["免电脑续签", "全系统兼容", "官方开源"],
+      "tags": [
+        "免电脑续签",
+        "全系统兼容",
+        "官方开源"
+      ],
       "warning": "建议使用备用小号 Apple ID 完成签名，切勿泄露主账号密码。",
       "icon": "./assets/icons/sidestore.svg",
-      "accent": ["#60a5fa", "#7c3aed"],
+      "accent": [
+        "#60a5fa",
+        "#7c3aed"
+      ],
       "description": "AltStore 的社区开源增强分支，仅首次安装时需要通过电脑完成设备配对，之后在手机端仅靠 Wi-Fi 与本地回环 VPN 即可直接刷新证书和安装新 IPA，全版本 iOS 通用。\n\n搭配 LiveContainer 使用体验更佳。",
       "changelog": "优化后台刷新稳定性并缩短 IPA 解包签名耗时。",
       "githubUrl": "https://github.com/SideStore/SideStore/releases",
@@ -85,10 +106,17 @@
       "size": "15.2 MB",
       "iosMin": "iOS 15.0+",
       "category": "签名工具",
-      "tags": ["证书签名", "极简无广告", "官方开源"],
+      "tags": [
+        "证书签名",
+        "极简无广告",
+        "官方开源"
+      ],
       "warning": "需自行导入有效 p12 证书与 mobileprovision 描述文件方可使用。",
       "icon": "./assets/icons/feather.svg",
-      "accent": ["#a855f7", "#ec4899"],
+      "accent": [
+        "#a855f7",
+        "#ec4899"
+      ],
       "description": "完全开源、界面精致的 iOS 本机签名安装工具（轻松签的开源纯净替代品），支持导入个人开发者证书或企业证书，自定义修改 Bundle ID、应用名称、图标及注入 dylib 插件，全程本地离线签名无遥测。",
       "changelog": "支持自定义软件源订阅与多证书切换管理。",
       "githubUrl": "https://github.com/claration/feather/releases",
@@ -107,10 +135,17 @@
       "size": "6.4 MB",
       "iosMin": "iOS 15.0+",
       "category": "系统实用",
-      "tags": ["仅限巨魔", "插件注入", "官方开源"],
+      "tags": [
+        "仅限巨魔",
+        "插件注入",
+        "官方开源"
+      ],
       "warning": "❗仅限 TrollStore 巨魔环境安装；请仅注入来源可信的开源 dylib 插件。",
       "icon": "./assets/icons/trollfools.svg",
-      "accent": ["#f43f5e", "#f97316"],
+      "accent": [
+        "#f43f5e",
+        "#f97316"
+      ],
       "description": "专为 TrollStore 巨魔设备打造的原地动态库注入工具，直接选择手机里已安装的正版 App，即可安全注入 .dylib / .deb / .framework 插件，并支持随时一键还原或禁用，免去满网找未知修改版 IPA 的安全隐患。",
       "changelog": "内置插件管理列表与一键卸载恢复原版二进制功能。",
       "githubUrl": "https://github.com/Lessica/TrollFools/releases",
@@ -129,10 +164,17 @@
       "size": "118.0 MB",
       "iosMin": "iOS 14.0+",
       "category": "极客效率",
-      "tags": ["虚拟机", "巨魔 / 自签", "官方开源"],
+      "tags": [
+        "虚拟机",
+        "巨魔 / 自签",
+        "官方开源"
+      ],
       "warning": "完整性能版 UTM.ipa 需要 JIT 或巨魔支持；无 JIT 环境请选用 UTM-SE.ipa。",
       "icon": "./assets/icons/utm.svg",
-      "accent": ["#0ea5e9", "#14b8a6"],
+      "accent": [
+        "#0ea5e9",
+        "#14b8a6"
+      ],
       "description": "基于 QEMU 的开源 iOS 虚拟机引擎，可在移动设备上完整虚拟化运行 Debian、Ubuntu、Windows XP/7/11 等操作系统。\n\n发布页提供三个版本：UTM.ipa（标准 JIT 加速版）、UTM-HV.ipa（巨魔硬件虚拟化版）、UTM-SE.ipa（无需 JIT 慢速兼容版）。",
       "changelog": "持续同步上游 QEMU 内核，优化触控板手势与外接键盘体验。",
       "githubUrl": "https://github.com/utmapp/UTM/releases",
@@ -151,10 +193,17 @@
       "size": "68.2 MB",
       "iosMin": "iOS 14.0+",
       "category": "游戏娱乐",
-      "tags": ["自签可用", "多机种", "支持手柄"],
+      "tags": [
+        "自签可用",
+        "多机种",
+        "支持手柄"
+      ],
       "warning": "仅提供模拟器本体，不含任何游戏 ROM，请使用合法备份的自有卡带镜像。",
       "icon": "./assets/icons/delta.svg",
-      "accent": ["#8b5cf6", "#d946ef"],
+      "accent": [
+        "#8b5cf6",
+        "#d946ef"
+      ],
       "description": "口碑极佳的开源 iOS 复古游戏模拟器，原生支持即时存档、快进倍速、金手指、云存档同步及 Xbox / PS5 / Switch Pro 蓝牙手柄，还可自由更换社区制作的液态玻璃风格虚拟手柄皮肤。",
       "changelog": "支持多平台 ROM 导入与自定义皮肤扩展。",
       "githubUrl": "https://github.com/rileytestut/Delta/releases",
@@ -173,10 +222,17 @@
       "size": "19.8 MB",
       "iosMin": "iOS 15.0+",
       "category": "影音阅读",
-      "tags": ["自签推荐", "无广告", "官方开源"],
+      "tags": [
+        "自签推荐",
+        "无广告",
+        "官方开源"
+      ],
       "warning": "纯本地阅读器空壳，需自行导入第三方公开漫画源后使用。",
       "icon": "./assets/icons/aidoku.svg",
-      "accent": ["#ec4899", "#f43f5e"],
+      "accent": [
+        "#ec4899",
+        "#f43f5e"
+      ],
       "description": "专为 iOS / iPadOS 打造的免费开源极简漫画阅读器，完全遵循苹果原生交互规范，支持导入第三方 WASM 漫画源、离线下载、双页阅读、条漫无缝滚动及进度同步，界面清爽无任何广告。",
       "changelog": "持续优化大图加载内存占用与 iPad 横屏分栏体验。",
       "githubUrl": "https://github.com/Aidoku/Aidoku/releases",
@@ -195,10 +251,17 @@
       "size": "42.0 MB",
       "iosMin": "iOS 16.0+",
       "category": "极客效率",
-      "tags": ["自签可用", "灵动岛进度", "官方开源"],
+      "tags": [
+        "自签可用",
+        "灵动岛进度",
+        "官方开源"
+      ],
       "warning": "请遵守当地法律法规，仅用于下载开源镜像或合法公开资源。",
       "icon": "./assets/icons/itorrent.svg",
-      "accent": ["#10b981", "#06b6d4"],
+      "accent": [
+        "#10b981",
+        "#06b6d4"
+      ],
       "description": "功能完备的开源 iOS BitTorrent / 磁力链接客户端，支持后台保活下载、文件 App 目录直通、选择性勾选子文件、内置播放器以及实时活动 / 灵动岛下载进度显示。",
       "changelog": "兼容最新 iOS 灵动岛实时活动与后台传输引擎。",
       "githubUrl": "https://github.com/XITRIX/iTorrent/releases",
@@ -217,10 +280,17 @@
       "size": "94.5 MB",
       "iosMin": "iOS 15.0+",
       "category": "影音阅读",
-      "tags": ["巨魔推荐", "4K HDR", "WebDAV"],
+      "tags": [
+        "巨魔推荐",
+        "4K HDR",
+        "WebDAV"
+      ],
       "warning": "体积较大，自签安装时建议预留充足存储空间并保持屏幕常亮。",
       "icon": "./assets/icons/kodi.svg",
-      "accent": ["#06b6d4", "#3b82f6"],
+      "accent": [
+        "#06b6d4",
+        "#3b82f6"
+      ],
       "description": "老牌开源全能家庭影院中心，支持 SMB、NFS、WebDAV 及各类网盘挂载播放，具备自动海报墙刮削、外挂字幕搜索与多音轨切换能力，非常适合大屏 iPad 与高刷 iPhone 本地影音播放。",
       "changelog": "持续更新解码内核，改善高码率 HEVC 硬件解码表现。",
       "githubUrl": "https://github.com/xbmc/xbmc/releases",
