@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Wireless refresh & S-bolt sideload symbol -->
+  <path d="M94 56A32 32 0 0 0 38 42" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M36 30L36 45L51 44" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 72A32 32 0 0 0 90 86" stroke="#c4b5fd" stroke-width="7" stroke-linecap="round"/>
+  <path d="M92 98L92 83L77 84" stroke="#c4b5fd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="10" fill="#ffffff"/>
+</svg>

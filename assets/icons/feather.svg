@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Feather quill icon -->
+  <path d="M94 30C72 30 48 46 38 72L32 98L58 90C80 82 96 60 94 30Z" fill="#ffffff" fill-opacity="0.22" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M32 98L84 44" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M55 74L74 74M64 64L80 62" stroke="#fbcfe8" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

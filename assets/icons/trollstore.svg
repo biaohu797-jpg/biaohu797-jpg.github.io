@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.38"/>
+      <stop offset="50%" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <rect width="128" height="128" rx="28" fill="url(#shine)"/>
+  <!-- TrollStore stylized horned crown / shield -->
+  <path d="M32 48C32 35 42 26 42 26C40 34 45 39 51 41C55 37 60 36 64 36C68 36 73 37 77 41C83 39 88 34 86 26C86 26 96 35 96 48V68C96 86 81 98 64 102C47 98 32 86 32 68V48Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="51" cy="63" r="5.5" fill="#ffffff"/>
+  <circle cx="77" cy="63" r="5.5" fill="#ffffff"/>
+  <path d="M50 78C54 84 74 84 78 78" stroke="#aef6ff" stroke-width="5" stroke-linecap="round"/>
+</svg>

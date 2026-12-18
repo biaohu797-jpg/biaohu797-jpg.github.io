@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
+  <title>管理后台 · IPA Glass</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--violet"></div>
+    <div class="ambient-orb ambient-orb--blue"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 1: Admin Authentication / Connection Setup
+       ====================================================================== -->
+  <main id="authView" class="auth-shell">
+    <section class="auth-card liquid-surface">
+      <div class="auth-head">
+        <a href="./" class="back-home-link">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>返回前台</span>
+        </a>
+        <div class="auth-brand">
+          <img src="./assets/icons/favicon.svg" alt="" width="44" height="44" />
+          <div>
+            <h1>IPA Glass 管理后台</h1>
+            <p>仅站长可见 · 凭证仅存于本机浏览器，绝不写入仓库</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="githubAuthForm" class="auth-form">
+        <div class="form-row-2">
+          <label class="field">
+            <span>GitHub 用户名</span>
+            <input id="ghOwner" type="text" placeholder="例如：yourname" autocomplete="username" required />
+          </label>
+          <label class="field">
+            <span>仓库名称</span>
+            <input id="ghRepo" type="text" placeholder="例如：ipa-glass-hub" required />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>分支名称</span>
+            <input id="ghBranch" type="text" value="main" placeholder="main" required />
+          </label>
+          <label class="field">
+            <span>数据文件路径</span>
+            <input id="ghDataPath" type="text" value="data/apps.json" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>GitHub Fine-Grained Token（仅授权单仓库 Contents 读写）</span>
+          <div class="password-wrap">
+            <input id="ghToken" type="password" placeholder="github_pat_xxxxxxxx..." autocomplete="current-password" required />
+            <button id="toggleTokenBtn" type="button" class="icon-inline-btn" aria-label="显示或隐藏 Token">显示</button>
+          </div>
+        </label>
+
+        <button id="connectGithubBtn" type="submit" class="primary-btn">
+          <span>验证并连接 GitHub 仓库</span>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>或者暂时不配置 Token</span></div>
+
+      <button id="offlineModeBtn" type="button" class="secondary-btn">
+        <span>进入离线编辑 / JSON 导出模式</span>
+      </button>
+
+      <details class="token-guide">
+        <summary>
+          <span>不会申请 GitHub Token？点此查看 1 分钟极简步骤</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </summary>
+        <ol>
+          <li>登录 GitHub，点击右上角头像 → <strong>Settings</strong> → 左侧最下方 <strong>Developer settings</strong>。</li>
+          <li>点击 <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>。</li>
+          <li>填写任意名称，过期时间按需选择；在 <strong>Repository access</strong> 选择 <strong>Only select repositories</strong>，只勾选当前 IPA 仓库。</li>
+          <li>展开 <strong>Permissions → Repository permissions</strong>，将 <strong>Contents</strong> 设为 <strong>Read and write</strong>。</li>
+          <li>点击生成后复制 <code>github_pat_...</code> 粘贴到上方输入框即可，以后打开本页会自动记住。</li>
+        </ol>
+      </details>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       VIEW 2: Admin Workspace Dashboard
+       ====================================================================== -->
+  <div id="dashboardView" class="admin-app" hidden>
+    <header class="admin-topbar">
+      <div class="admin-topbar-inner">
+        <div class="admin-brand-left">
+          <img src="./assets/icons/favicon.svg" alt="" width="30" height="30" />
+          <div class="admin-brand-meta">
+            <strong>IPA 管理台</strong>
+            <span id="connBadge" class="conn-badge">离线模式</span>
+          </div>
+        </div>
+
+        <div class="admin-top-actions">
+          <a href="./" target="_blank" rel="noopener" class="top-chip-btn">前台</a>
+          <button id="syncRemoteBtn" type="button" class="top-chip-btn" hidden>同步</button>
+          <button id="publishBtn" type="button" class="top-publish-btn">
+            <span id="publishBtnText">发布上线</span>
+            <span id="dirtyDot" class="dirty-dot" hidden></span>
+          </button>
+          <button id="logoutBtn" type="button" class="top-chip-btn top-chip-btn--danger">退出</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-shell">
+      <!-- Overview Strip -->
+      <section class="admin-stats liquid-surface">
+        <div class="astat">
+          <span>总收录</span>
+          <strong id="adminTotalApps" class="mono">0</strong>
+        </div>
+        <div class="astat">
+          <span>已上架</span>
+          <strong id="adminVisibleApps" class="mono">0</strong>
+        </div>
+        <div class="astat">
+          <span>累计下载</span>
+          <strong id="adminTotalDl" class="mono">0</strong>
+        </div>
+        <div class="astat">
+          <span>发布状态</span>
+          <strong id="adminSyncState" class="state-ok">已同步</strong>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="admin-tabs liquid-surface" role="tablist">
+        <button type="button" class="admin-tab is-active" data-tab="apps">软件管理</button>
+        <button type="button" class="admin-tab" data-tab="site">站点设置</button>
+        <button type="button" class="admin-tab" data-tab="backup">导入 / 导出</button>
+      </nav>
+
+      <!-- TAB 1: Apps Manager -->
+      <section id="tab-apps" class="tab-panel">
+        <div class="toolbar-row">
+          <input id="adminSearch" type="search" class="glass-input" placeholder="搜索软件名、分类或提取码..." />
+          <button id="addAppBtn" type="button" class="primary-btn compact-btn">+ 添加 IPA</button>
+        </div>
+
+        <div id="adminAppList" class="admin-app-list"></div>
+      </section>
+
+      <!-- TAB 2: Site Settings -->
+      <section id="tab-site" class="tab-panel" hidden>
+        <form id="siteSettingsForm" class="settings-card liquid-surface">
+          <h2>前台站点信息设置</h2>
+          <label class="field">
+            <span>网站名称</span>
+            <input id="setSiteTitle" type="text" placeholder="例如：IPA Glass" required />
+          </label>
+          <label class="field">
+            <span>副标题（显示在顶部名称下方）</span>
+            <input id="setSiteTagline" type="text" placeholder="例如：iOS 侧载精选库 · 夸克网盘直连分发" />
+          </label>
+          <label class="field">
+            <span>顶部公告栏（留空则前台自动隐藏公告条）</span>
+            <textarea id="setSiteNotice" rows="3" placeholder="输入通知、下载提示或交流群信息..."></textarea>
+          </label>
+          <label class="field">
+            <span>全站访问量初始基数（总展示 = 初始基数 + 云端真实访问量）</span>
+            <input id="setBaseVisits" type="number" min="0" step="1" value="0" />
+          </label>
+          <div class="form-actions-end">
+            <button type="submit" class="primary-btn compact-btn">应用到待发布配置</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 3: Backup & Export -->
+      <section id="tab-backup" class="tab-panel" hidden>
+        <div class="settings-card liquid-surface">
+          <h2>离线导出与 JSON 备份</h2>
+          <p class="hint-text">
+            如果你使用「离线模式」，编辑完软件后可点击下方按钮复制或下载最新的 <code>apps.json</code>，然后在 GitHub 仓库打开 <code>data/apps.json</code> 粘贴覆盖提交即可上线。
+          </p>
+          <div class="backup-actions">
+            <button id="copyJsonBtn" type="button" class="primary-btn compact-btn">一键复制 apps.json</button>
+            <button id="downloadJsonBtn" type="button" class="secondary-btn compact-btn">下载 apps.json 文件</button>
+            <label class="secondary-btn compact-btn file-label">
+              <span>导入本地 JSON 恢复</span>
+              <input id="importJsonInput" type="file" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <pre id="jsonPreview" class="json-preview mono"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: Add / Edit IPA Software
+       ====================================================================== -->
+  <div id="editorModal" class="editor-overlay" role="dialog" aria-modal="true" aria-labelledby="editorTitle" hidden>
+    <div class="editor-backdrop" data-close-editor="true"></div>
+    <div class="editor-sheet liquid-surface">
+      <div class="editor-header">
+        <h2 id="editorTitle">添加新 IPA 软件</h2>
+        <button id="closeEditorBtn" type="button" class="editor-close" aria-label="关闭编辑框">×</button>
+      </div>
+
+      <form id="appEditorForm" class="editor-body">
+        <input id="editId" type="hidden" />
+
+        <!-- Smart Quark Share Link Parser -->
+        <div class="quark-parser-box">
+          <div class="parser-head">
+            <strong>夸克分享文案智能解析</strong>
+            <span>直接粘贴夸克 App 复制的整段文案</span>
+          </div>
+          <div class="parser-row">
+            <textarea id="quarkRawInput" rows="2" placeholder="示例：我用夸克网盘分享了「软件名」，链接：https://pan.quark.cn/s/xxxx 提取码：A1B2"></textarea>
+            <button id="parseQuarkBtn" type="button" class="parse-btn">智能提取</button>
+          </div>
+        </div>
+
+        <!-- Icon Live Preview & Upload -->
+        <div class="icon-config-row">
+          <div id="iconPreviewBox" class="icon-preview-box"></div>
+          <div class="icon-config-fields">
+            <label class="field">
+              <span>软件图标 URL（留空则自动生成科技风渐变图标）</span>
+              <input id="editIcon" type="text" placeholder="https://... 或点击下方上传图标" />
+            </label>
+            <div class="icon-tools-row">
+              <div class="icon-btn-group">
+                <label class="mini-upload-btn">
+                  <span>本地选图</span>
+                  <input id="iconFileInput" type="file" accept="image/*" hidden />
+                </label>
+                <button id="searchIconBtn" type="button" class="mini-upload-btn mini-upload-btn--purple">搜 App Store 图标</button>
+              </div>
+              <div id="accentPalette" class="accent-palette" aria-label="选择渐变配色"></div>
+            </div>
+            <div id="iconSearchResults" class="icon-search-results" hidden></div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>软件名称 *</span>
+            <input id="editName" type="text" placeholder="例如：BiliPlus 净化增强版" required />
+          </label>
+          <label class="field">
+            <span>分类 *</span>
+            <input id="editCategory" type="text" list="categoryPresets" placeholder="例如：影音增强" required />
+            <datalist id="categoryPresets">
+              <option value="系统实用"></option>
+              <option value="效率工具"></option>
+              <option value="影音增强"></option>
+              <option value="社交增强"></option>
+              <option value="游戏娱乐"></option>
+              <option value="极客开发"></option>
+            </datalist>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>一句话简介（展示在卡片标题下方）</span>
+          <input id="editSubtitle" type="text" placeholder="例如：去开屏广告 · 4K 杜比画质解锁" />
+        </label>
+
+        <div class="form-row-3">
+          <label class="field">
+            <span>版本号 *</span>
+            <input id="editVersion" type="text" placeholder="例如：2.0.1" required />
+          </label>
+          <label class="field">
+            <span>文件大小</span>
+            <input id="editSize" type="text" placeholder="例如：48.5 MB" />
+          </label>
+          <label class="field">
+            <span>最低 iOS</span>
+            <input id="editIosMin" type="text" placeholder="例如：iOS 15.0+" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>方式一：夸克网盘链接（网盘下载）</span>
+            <input id="editQuarkUrl" type="url" placeholder="https://pan.quark.cn/s/..." />
+          </label>
+          <label class="field">
+            <span>网盘提取码（无提取码可留空）</span>
+            <input id="editExtractCode" type="text" placeholder="例如：8K2P" maxlength="12" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>方式二：GitHub 下载链接（选填，至少填写网盘或 GitHub 之一）</span>
+          <input id="editGithubUrl" type="url" placeholder="https://github.com/owner/repo/releases" />
+        </label>
+
+        <label class="field">
+          <span>兼容性 / 特色标签（用英文或中文逗号分隔）</span>
+          <input id="editTags" type="text" placeholder="巨魔推荐, 自签可用, 去广告" />
+          <div id="tagQuickChips" class="quick-chips">
+            <button type="button" data-tag="巨魔 TrollStore">+ 巨魔 TrollStore</button>
+            <button type="button" data-tag="自签推荐">+ 自签推荐</button>
+            <button type="button" data-tag="去广告">+ 去广告</button>
+            <button type="button" data-tag="已解锁">+ 已解锁</button>
+            <button type="button" data-tag="开源纯净">+ 开源纯净</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>软件详细介绍（支持换行）</span>
+          <textarea id="editDescription" rows="4" placeholder="介绍软件核心功能、注入插件说明、使用注意事项等..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>更新说明（选填）</span>
+          <textarea id="editChangelog" rows="2" placeholder="例如：v2.0.1：适配 iOS 18，修复闪退问题"></textarea>
+        </label>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>更新日期</span>
+            <input id="editUpdatedAt" type="date" />
+          </label>
+          <label class="field">
+            <span>下载量初始基数</span>
+            <input id="editBaseDownloads" type="number" min="0" step="1" value="0" />
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <label class="toggle-item">
+            <input id="editFeatured" type="checkbox" />
+            <span>设为精选置顶</span>
+          </label>
+          <label class="toggle-item">
+            <input id="editVisible" type="checkbox" checked />
+            <span>前台公开上架</span>
+          </label>
+        </div>
+
+        <div class="editor-footer">
+          <button type="button" class="secondary-btn compact-btn" data-close-editor="true">取消</button>
+          <button type="submit" class="primary-btn compact-btn">暂存该软件</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/analytics.js"></script>
+  <script defer src="./js/admin.js"></script>
+</body>
+</html>

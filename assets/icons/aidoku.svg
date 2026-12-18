@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="55%" stop-color="#db2777"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Open Manga Book Pages -->
+  <path d="M26 42C26 37 30 34 36 34C48 34 58 38 64 46C70 38 80 34 92 34C98 34 102 37 102 42V86C102 90 98 93 92 93C80 93 70 96 64 102C58 96 48 93 36 93C30 93 26 90 26 86V42Z" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M64 46V100M38 54H52M38 68H52M76 54H90M76 68H90" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Iconic Delta Triangle Emblem -->
+  <path d="M64 26L100 92H28L64 26Z" fill="#ffffff" fill-opacity="0.2" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M64 49L80 79H48L64 49Z" fill="#ffffff"/>
+</svg>

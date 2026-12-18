@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <!-- Layered multi-app glass containers -->
+  <rect x="24" y="34" width="54" height="54" rx="14" fill="#ffffff" fill-opacity="0.2" stroke="#bae6fd" stroke-width="4"/>
+  <rect x="40" y="42" width="54" height="54" rx="14" fill="#ffffff" fill-opacity="0.28" stroke="#ffffff" stroke-width="4"/>
+  <rect x="52" y="50" width="52" height="52" rx="14" fill="#0f172a" fill-opacity="0.45" stroke="#ffffff" stroke-width="4.5"/>
+  <path d="M72 67L88 76L72 85V67Z" fill="#38f2ff"/>
+</svg>
