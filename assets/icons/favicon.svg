@@ -1,23 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="bg" x1="10" y1="8" x2="118" y2="120" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2a150e"/>
-      <stop offset="52%" stop-color="#1b0f0c"/>
-      <stop offset="100%" stop-color="#2d121d"/>
+    <linearGradient id="bg" x1="8" y1="8" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff8c42"/>
+      <stop offset="52%" stop-color="#e8523f"/>
+      <stop offset="100%" stop-color="#c9365b"/>
     </linearGradient>
-    <linearGradient id="glow" x1="20" y1="16" x2="108" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffd584"/>
-      <stop offset="55%" stop-color="#ff934f"/>
-      <stop offset="100%" stop-color="#f46674"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.72"/>
-      <stop offset="50%" stop-color="#ffb463" stop-opacity="0.42"/>
-      <stop offset="100%" stop-color="#f46674" stop-opacity="0.5"/>
+    <linearGradient id="gloss" x1="16" y1="8" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)" stroke="url(#rim)" stroke-width="3"/>
-  <path d="M64 26L94 43.5V78.5L64 96L34 78.5V43.5L64 26Z" fill="url(#glow)" fill-opacity="0.18" stroke="url(#glow)" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M64 42V74M64 74L51 61M64 74L77 61" stroke="#fff6eb" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="64" cy="96" r="4" fill="#ffb86c"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#gloss)" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2.5"/>
+  <path d="M64 28L92 44.5V77.5L64 94L36 77.5V44.5L64 28Z" fill="#ffffff" fill-opacity="0.18" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M64 43V73M64 73L51.5 60.5M64 73L76.5 60.5" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   IPA Glass Hub — Storefront Controller (V2: Warm Glass, Favorites, Notice, Guestbook)
+   IPA Glass Hub — Storefront Controller (Light Bento + Featured Rail + Mobile Dock)
    ========================================================================== */
 
 (function () {
@@ -10,9 +10,9 @@
   const FALLBACK_DATA = {
     site: {
       title: "IPA Glass",
-      tagline: "iOS 侧载精选库 · 开源与网盘索引",
-      notice: "本站收录的 IPA 均整理自开源社区与互联网公开网盘搬运分享，仅供学习与技术交流。安装前请自行甄别安全风险，重要账号切勿随意登录。",
-      footerNote: "本站所有资源均整理自开源社区及网络公开分享，仅作学习交流，请于下载后 24 小时内删除，支持正版。如涉侵权请联系删除。",
+      tagline: "iOS 侧载分享",
+      notice: "本站收录的 IPA 均整理自开源社区与网络搬运分享，仅供学习与技术交流。安装前请自行甄别来源安全，重要账号请谨慎登录。",
+      footerNote: "本站仅作 iOS 侧载技术交流与网盘索引，所有资源均来源于网络，请于下载后 24 小时内删除，如涉侵权请联系删除。",
       contactEmail: "admin@example.com",
       announcementVersion: "v2.0",
       announcementText: "1. 本站为个人非营利公益性质的 iOS 侧载索引站，免费开放，严禁倒卖。\n2. 站内资源均整理自开源社区与公开网盘，请自行甄别安全并勿登录重要账号。\n3. 如涉及版权侵权，请点击页脚「版权与侵权下架」联系站长，24 小时内删除。",
@@ -31,7 +31,8 @@
     sort: "featured",
     query: "",
     activeAppId: null,
-    guestbookType: "许愿上架"
+    guestbookType: "许愿上架",
+    tickerPaused: false
   };
 
   const dom = {
@@ -39,16 +40,37 @@
     siteTagline: document.getElementById("siteTagline"),
     topVisits: document.getElementById("topVisits"),
     topDownloads: document.getElementById("topDownloads"),
-    favFilterBtn: document.getElementById("favFilterBtn"),
-    favCountBadge: document.getElementById("favCountBadge"),
-    openGuestbookBtn: document.getElementById("openGuestbookBtn"),
+    topAnnounceBtn: document.getElementById("topAnnounceBtn"),
+
+    // Desktop & Mobile Navigation Controls
+    deskExploreBtn: document.getElementById("deskExploreBtn"),
+    deskFavBtn: document.getElementById("deskFavBtn"),
+    deskFavBadge: document.getElementById("deskFavBadge"),
+    deskGuestbookBtn: document.getElementById("deskGuestbookBtn"),
+    mobExploreBtn: document.getElementById("mobExploreBtn"),
+    mobFavBtn: document.getElementById("mobFavBtn"),
+    mobFavBadge: document.getElementById("mobFavBadge"),
+    mobGuestbookBtn: document.getElementById("mobGuestbookBtn"),
+
     footerGuestbookBtn: document.getElementById("footerGuestbookBtn"),
     openAnnounceBtn: document.getElementById("openAnnounceBtn"),
     noticeText: document.getElementById("noticeText"),
     footerNote: document.getElementById("footerNote"),
+    heroTickerWrap: document.getElementById("heroTickerWrap"),
     heroTickerText: document.getElementById("heroTickerText"),
+
+    // Search & Quick Suggestions
     searchInput: document.getElementById("searchInput"),
     clearSearchBtn: document.getElementById("clearSearchBtn"),
+    quickChips: Array.from(document.querySelectorAll("[data-quick-q]")),
+
+    // Featured Rail
+    featuredSection: document.getElementById("featuredSection"),
+    featuredRail: document.getElementById("featuredRail"),
+    featPrevBtn: document.getElementById("featPrevBtn"),
+    featNextBtn: document.getElementById("featNextBtn"),
+
+    // Catalog
     sortBtns: Array.from(document.querySelectorAll(".sort-btn")),
     categoryBar: document.getElementById("categoryBar"),
     listHeading: document.getElementById("listHeading"),
@@ -110,7 +132,7 @@
   };
 
   // ========================================================================
-  // Utilities & Favorites Storage
+  // Helpers & Favorites
   // ========================================================================
 
   function escapeHtml(str) {
@@ -129,21 +151,37 @@
     } catch (_) {
       state.favorites = new Set();
     }
-    syncFavCountBadge();
+    syncNavStates();
   }
 
   function saveFavorites() {
     try {
       localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(state.favorites)));
     } catch (_) {}
-    syncFavCountBadge();
+    syncNavStates();
   }
 
-  function syncFavCountBadge() {
+  function syncNavStates() {
     const count = state.favorites.size;
-    if (dom.favCountBadge) {
-      dom.favCountBadge.textContent = String(count);
-      dom.favCountBadge.hidden = count === 0;
+    [dom.deskFavBadge, dom.mobFavBadge].forEach((badge) => {
+      if (!badge) return;
+      badge.textContent = String(count);
+      badge.hidden = count === 0;
+    });
+
+    if (dom.deskFavBtn) {
+      dom.deskFavBtn.classList.toggle("is-active", state.favOnly);
+      dom.deskFavBtn.setAttribute("aria-pressed", String(state.favOnly));
+    }
+    if (dom.deskExploreBtn) {
+      dom.deskExploreBtn.classList.toggle("is-active", !state.favOnly);
+    }
+    if (dom.mobFavBtn) {
+      dom.mobFavBtn.classList.toggle("is-active", state.favOnly);
+      dom.mobFavBtn.setAttribute("aria-pressed", String(state.favOnly));
+    }
+    if (dom.mobExploreBtn) {
+      dom.mobExploreBtn.classList.toggle("is-active", !state.favOnly);
     }
   }
 
@@ -179,7 +217,7 @@
     requestAnimationFrame(() => el.classList.add("is-visible"));
     setTimeout(() => {
       el.classList.remove("is-visible");
-      setTimeout(() => el.remove(), 280);
+      setTimeout(() => el.remove(), 260);
     }, 2600);
   }
 
@@ -208,12 +246,11 @@
   }
 
   const FALLBACK_ACCENTS = [
-    ["#ffb86c", "#f46674"],
-    ["#ff9f43", "#ee5253"],
-    ["#f6c453", "#e67e22"],
-    ["#38bdf8", "#6366f1"],
-    ["#34d399", "#0ea5e9"],
-    ["#f472b6", "#9333ea"]
+    ["#ea642c", "#d64560"],
+    ["#f59e0b", "#ea580c"],
+    ["#0ea5e9", "#2563eb"],
+    ["#10b981", "#059669"],
+    ["#8b5cf6", "#c026d3"]
   ];
 
   function getAppAccent(app, idx) {
@@ -242,7 +279,7 @@
   }
 
   // ========================================================================
-  // Data Loading & Hero Ticker
+  // Data Loading & Reduced-Motion-Safe Ticker
   // ========================================================================
 
   async function loadCatalog() {
@@ -258,28 +295,32 @@
   }
 
   const TICKER_MESSAGES = [
-    "所有资源均来源于开源社区与公开网盘搬运，下载后请于 24 小时内删除测试",
-    "每款应用支持「网盘下载」与「GitHub 开源直链」双通道，点星标即可本地收藏",
-    "如您是版权方或原作者发现侵权链接，请联系站长，核实后 24 小时内立即移除",
-    "切勿在未知修改版 IPA 中登录主力 Apple ID、微信主号或支付类重要账号"
+    "所有资源支持 GitHub 官方源与网盘双下载通道",
+    "下载资源仅限学习测试，请务必于 24 小时内删除",
+    "发现链接失效或版权侵权，请点底部留言 24h 内处理",
+    "切勿在未知修改版 IPA 中登录主力 Apple ID 或支付账号"
   ];
 
   function startHeroTicker() {
     if (!dom.heroTickerText) return;
-    let idx = 0;
     dom.heroTickerText.textContent = TICKER_MESSAGES[0];
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    let idx = 0;
     setInterval(() => {
+      if (state.tickerPaused || document.hidden) return;
       idx = (idx + 1) % TICKER_MESSAGES.length;
       dom.heroTickerText.classList.add("is-fading");
       setTimeout(() => {
         dom.heroTickerText.textContent = TICKER_MESSAGES[idx];
         dom.heroTickerText.classList.remove("is-fading");
-      }, 320);
-    }, 4400);
+      }, 280);
+    }, 4500);
   }
 
   // ========================================================================
-  // Rendering
+  // Rendering (Meta, Featured Rail, Categories with Counts, Catalog Grid)
   // ========================================================================
 
   function renderSiteMeta() {
@@ -302,28 +343,69 @@
     if (!dom.topDownloads) return;
     dom.topDownloads.textContent = analytics.formatNumber(getTotalDownloads());
     if (bump) {
-      const pill = dom.topDownloads.closest(".mini-stat");
-      if (pill) {
-        pill.classList.remove("is-bumped");
-        void pill.offsetWidth;
-        pill.classList.add("is-bumped");
-        setTimeout(() => pill.classList.remove("is-bumped"), 360);
+      const cap = dom.topDownloads.closest(".stats-capsule");
+      if (cap) {
+        cap.classList.remove("is-bumped");
+        void cap.offsetWidth;
+        cap.classList.add("is-bumped");
+        setTimeout(() => cap.classList.remove("is-bumped"), 360);
       }
     }
   }
 
+  function renderFeaturedRail() {
+    const hideRail = Boolean(state.query.trim()) || state.favOnly;
+    const featured = state.apps.filter((a) => a.featured);
+    if (hideRail || featured.length === 0) {
+      dom.featuredSection.hidden = true;
+      return;
+    }
+
+    dom.featuredSection.hidden = false;
+    dom.featuredRail.innerHTML = featured
+      .map((app, idx) => {
+        const [glowColor] = getAppAccent(app, idx);
+        const dl = analytics.formatNumber(getAppDownloads(app));
+        return `
+          <button type="button" class="spotlight-card liquid-surface" data-app-id="${escapeHtml(app.id)}" aria-label="查看精选软件 ${escapeHtml(app.name)}">
+            <div class="spotlight-top">
+              <div class="app-icon-box" style="--icon-glow:${escapeHtml(glowColor)}">
+                <div class="app-icon-inner">${renderIconMarkup(app, idx)}</div>
+              </div>
+              <div class="spotlight-copy">
+                <h3>${escapeHtml(app.name)}</h3>
+                <span class="mono">v${escapeHtml(app.version || "1.0")} · ${escapeHtml(app.iosMin || "iOS 14+")}</span>
+              </div>
+            </div>
+            <p class="spotlight-desc">${escapeHtml(app.subtitle || app.description || "")}</p>
+            <div class="spotlight-foot">
+              <span class="mono" data-spot-dl="${escapeHtml(app.id)}">下载 ${dl}</span>
+              <span class="spotlight-cta">查看详情 →</span>
+            </div>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
   function renderCategories() {
-    const set = new Set(["全部"]);
+    const counts = { 全部: state.apps.length };
     state.apps.forEach((app) => {
-      if (app.category && app.category.trim()) set.add(app.category.trim());
+      const cat = (app.category || "").trim();
+      if (cat) counts[cat] = (counts[cat] || 0) + 1;
     });
-    const categories = Array.from(set);
+    const categories = Object.keys(counts);
     if (!categories.includes(state.category)) state.category = "全部";
 
     dom.categoryBar.innerHTML = categories
       .map((cat) => {
         const active = cat === state.category && !state.favOnly ? "is-active" : "";
-        return `<button type="button" role="tab" aria-selected="${Boolean(active)}" class="cat-pill ${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        return `
+          <button type="button" role="tab" aria-selected="${Boolean(active)}" class="cat-pill ${active}" data-cat="${escapeHtml(cat)}">
+            <span>${escapeHtml(cat)}</span>
+            <span class="cat-count mono">${counts[cat]}</span>
+          </button>
+        `;
       })
       .join("");
   }
@@ -360,6 +442,7 @@
   }
 
   function renderAppGrid() {
+    renderFeaturedRail();
     const list = getFilteredApps();
     dom.listHeading.textContent = state.favOnly
       ? "我的收藏"
@@ -387,7 +470,7 @@
         const isFaved = state.favorites.has(app.id);
 
         return `
-          <div role="button" tabindex="0" class="ipa-card liquid-surface" data-app-id="${escapeHtml(app.id)}" aria-label="查看 ${escapeHtml(app.name)} 详情">
+          <div role="button" tabindex="0" class="ipa-card liquid-surface" style="--card-idx:${Math.min(idx, 8)}" data-app-id="${escapeHtml(app.id)}" aria-label="查看 ${escapeHtml(app.name)} 详情">
             <div class="card-main">
               <div class="app-icon-box" style="--icon-glow:${escapeHtml(glowColor)}">
                 <div class="app-icon-inner">${renderIconMarkup(app, idx)}</div>
@@ -397,19 +480,20 @@
                   <h3 class="card-name">${escapeHtml(app.name)}</h3>
                   ${app.featured ? '<span class="featured-chip">精选</span>' : ""}
                 </div>
-                <p class="card-subtitle">${escapeHtml(app.subtitle || app.description || "")}</p>
                 <div class="card-specs-inline mono">
                   <span class="version-pill">v${escapeHtml(app.version || "1.0")}</span>
                   <span>${escapeHtml(app.size || "IPA")}</span>
                   <span>${escapeHtml(app.iosMin || "iOS 14+")}</span>
                 </div>
               </div>
-              <button type="button" class="fav-star-btn ${isFaved ? "is-faved" : ""}" data-fav-id="${escapeHtml(app.id)}" aria-label="${isFaved ? "取消收藏" : "收藏"}" title="${isFaved ? "取消收藏" : "加入收藏"}">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button type="button" class="fav-star-btn ${isFaved ? "is-faved" : ""}" data-fav-id="${escapeHtml(app.id)}" aria-label="${isFaved ? "取消收藏" : "收藏"}" aria-pressed="${isFaved}" title="${isFaved ? "取消收藏" : "加入收藏"}">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
                 </svg>
               </button>
             </div>
+
+            <p class="card-subtitle">${escapeHtml(app.subtitle || app.description || "")}</p>
 
             <div class="card-footer">
               <div class="card-tags">
@@ -417,7 +501,7 @@
                 ${tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
               </div>
               <span class="dl-pill mono" data-dl-badge="${escapeHtml(app.id)}">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/>
                 </svg>
                 <span>${dl}</span>
@@ -442,12 +526,14 @@
         setTimeout(() => badge.classList.remove("is-bumped"), 420);
       }
     }
+    const spotDl = dom.featuredRail.querySelector(`[data-spot-dl="${CSS.escape(appId)}"]`);
+    if (spotDl) spotDl.textContent = `下载 ${formatted}`;
     if (state.activeAppId === appId) dom.modalDownloads.textContent = formatted;
     updateTotalDownloadsDisplay(bump);
   }
 
   // ========================================================================
-  // Modal Helpers (Detail, Announcement, Guestbook)
+  // Modals (Detail, Announcement, Guestbook)
   // ========================================================================
 
   function openModalEl(overlay) {
@@ -463,7 +549,7 @@
       if (!overlay.classList.contains("is-open")) overlay.hidden = true;
       const anyOpen = [dom.detailModal, dom.announceModal, dom.guestbookModal].some((m) => !m.hidden);
       if (!anyOpen) document.body.classList.remove("modal-open");
-    }, 260);
+    }, 240);
   }
 
   function openDetailModal(appId) {
@@ -541,7 +627,6 @@
     closeModalEl(dom.detailModal);
   }
 
-  // Startup Announcement
   function openAnnounceModal() {
     const text = (state.site.announcementText || FALLBACK_DATA.site.announcementText).trim();
     dom.announceBody.textContent = text;
@@ -566,7 +651,6 @@
     setTimeout(openAnnounceModal, 420);
   }
 
-  // Guestbook / Wishboard
   function openGuestbookModal(defaultType, prefillText) {
     if (defaultType) {
       state.guestbookType = defaultType;
@@ -580,7 +664,7 @@
     const email = (state.site.contactEmail || "admin@example.com").trim();
     dom.gbModeHint.textContent = hasKey
       ? "已启用在线直投通道：提交后将静默发送至站长收件箱，无需登录。"
-      : `提交后将自动复制留言内容并唤起邮件发至 ${email}（站长亦可在后台填入免费 Web3Forms Key 开启免邮箱客户端直投）。`;
+      : `提交后将自动复制留言内容并唤起邮件发至 ${email}（站长亦可在后台填入免费 Web3Forms Key 开启静默直投）。`;
     openModalEl(dom.guestbookModal);
   }
 
@@ -625,7 +709,6 @@
       return;
     }
 
-    // Fallback: Copy formatted content & open mailto
     const email = (state.site.contactEmail || "admin@example.com").trim();
     const formatted = `【${type}】\n昵称：${nickname}\n联系方式：${contact}\n内容：${msg}`;
     await copyToClipboard(formatted);
@@ -635,7 +718,6 @@
     closeModalEl(dom.guestbookModal);
   }
 
-  // Downloads & Copy
   async function handleChannelDownload(channel) {
     const app = state.apps.find((a) => a.id === state.activeAppId);
     if (!app) return;
@@ -693,22 +775,44 @@
   }
 
   // ========================================================================
-  // Events & Bootstrap
+  // Event Binding
   // ========================================================================
 
+  function switchToExplore() {
+    state.favOnly = false;
+    syncNavStates();
+    renderCategories();
+    renderAppGrid();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function toggleFavView() {
+    state.favOnly = !state.favOnly;
+    syncNavStates();
+    renderCategories();
+    renderAppGrid();
+    if (state.favOnly) {
+      const target = document.getElementById("catalogSection");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   function bindEvents() {
-    dom.favFilterBtn.addEventListener("click", () => {
-      state.favOnly = !state.favOnly;
-      dom.favFilterBtn.classList.toggle("is-active", state.favOnly);
-      dom.favFilterBtn.setAttribute("aria-pressed", String(state.favOnly));
-      renderCategories();
-      renderAppGrid();
-    });
+    // Desktop & Mobile nav sync
+    [dom.deskExploreBtn, dom.mobExploreBtn].forEach((b) => b && b.addEventListener("click", switchToExplore));
+    [dom.deskFavBtn, dom.mobFavBtn].forEach((b) => b && b.addEventListener("click", toggleFavView));
+    [dom.deskGuestbookBtn, dom.mobGuestbookBtn, dom.footerGuestbookBtn].forEach(
+      (b) => b && b.addEventListener("click", () => openGuestbookModal())
+    );
+    [dom.topAnnounceBtn, dom.openAnnounceBtn].forEach((b) => b && b.addEventListener("click", openAnnounceModal));
 
-    dom.openGuestbookBtn.addEventListener("click", () => openGuestbookModal());
-    dom.footerGuestbookBtn.addEventListener("click", () => openGuestbookModal());
-    dom.openAnnounceBtn.addEventListener("click", openAnnounceModal);
+    // Pause ticker on hover/focus (Accessibility rule)
+    if (dom.heroTickerWrap) {
+      dom.heroTickerWrap.addEventListener("mouseenter", () => { state.tickerPaused = true; });
+      dom.heroTickerWrap.addEventListener("mouseleave", () => { state.tickerPaused = false; });
+    }
 
+    // Search & quick suggestions
     dom.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
       dom.clearSearchBtn.hidden = !state.query;
@@ -723,6 +827,37 @@
       renderAppGrid();
     });
 
+    dom.quickChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const val = chip.dataset.quickQ || "";
+        state.query = val;
+        dom.searchInput.value = val;
+        dom.clearSearchBtn.hidden = !val;
+        renderAppGrid();
+        const target = document.getElementById("catalogSection");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Featured Rail Controls
+    if (dom.featPrevBtn && dom.featuredRail) {
+      dom.featPrevBtn.addEventListener("click", () => {
+        dom.featuredRail.scrollBy({ left: -310, behavior: "smooth" });
+      });
+    }
+    if (dom.featNextBtn && dom.featuredRail) {
+      dom.featNextBtn.addEventListener("click", () => {
+        dom.featuredRail.scrollBy({ left: 310, behavior: "smooth" });
+      });
+    }
+    if (dom.featuredRail) {
+      dom.featuredRail.addEventListener("click", (e) => {
+        const card = e.target.closest("[data-app-id]");
+        if (card) openDetailModal(card.dataset.appId);
+      });
+    }
+
+    // Sort & Category
     dom.sortBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         state.sort = btn.dataset.sort;
@@ -735,8 +870,7 @@
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
       state.favOnly = false;
-      dom.favFilterBtn.classList.remove("is-active");
-      dom.favFilterBtn.setAttribute("aria-pressed", "false");
+      syncNavStates();
       state.category = btn.dataset.cat;
       renderCategories();
       renderAppGrid();
@@ -744,8 +878,7 @@
 
     dom.resetFiltersBtn.addEventListener("click", () => {
       state.favOnly = false;
-      dom.favFilterBtn.classList.remove("is-active");
-      dom.favFilterBtn.setAttribute("aria-pressed", "false");
+      syncNavStates();
       state.category = "全部";
       state.query = "";
       dom.searchInput.value = "";
@@ -754,6 +887,7 @@
       renderAppGrid();
     });
 
+    // Grid Card & Star Clicks
     dom.appGrid.addEventListener("click", (e) => {
       const favBtn = e.target.closest("[data-fav-id]");
       if (favBtn) {
@@ -774,41 +908,31 @@
       openDetailModal(card.dataset.appId);
     });
 
-    dom.appGrid.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const card = e.target.closest(".ipa-card");
-      if (!card) return;
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-      card.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-    });
-
-    // Detail Modal Events
+    // Detail Modal
     dom.closeModalBtn.addEventListener("click", closeDetailModal);
     dom.modalFavBtn.addEventListener("click", () => toggleFavorite(state.activeAppId));
     dom.modalReportBtn.addEventListener("click", () => {
       const app = state.apps.find((a) => a.id === state.activeAppId);
       const prefill = app ? `涉及软件：${app.name} (v${app.version})\n反馈说明：` : "";
       closeDetailModal();
-      setTimeout(() => openGuestbookModal("版权 / 侵权联系", prefill), 280);
+      setTimeout(() => openGuestbookModal("版权 / 侵权联系", prefill), 260);
     });
     dom.detailModal.addEventListener("click", (e) => {
       if (e.target.closest("[data-close-modal='true']")) closeDetailModal();
     });
-
     dom.quarkDownloadBtn.addEventListener("click", () => handleChannelDownload("quark"));
     dom.githubDownloadBtn.addEventListener("click", () => handleChannelDownload("github"));
     dom.copyCodeBtn.addEventListener("click", handleCopyCode);
     dom.copyLinkBtn.addEventListener("click", handleCopyLink);
 
-    // Announcement Modal Events
+    // Announcement Modal
     dom.closeAnnounceBtn.addEventListener("click", () => closeAnnounceModal(false));
     dom.confirmAnnounceBtn.addEventListener("click", () => closeAnnounceModal(true));
     dom.announceModal.addEventListener("click", (e) => {
       if (e.target.closest("[data-close-announce='true']")) closeAnnounceModal(false);
     });
 
-    // Guestbook Modal Events
+    // Guestbook Modal
     dom.closeGuestbookBtn.addEventListener("click", () => closeModalEl(dom.guestbookModal));
     dom.guestbookModal.addEventListener("click", (e) => {
       if (e.target.closest("[data-close-guestbook='true']")) closeModalEl(dom.guestbookModal);
