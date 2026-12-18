@@ -536,14 +536,16 @@
 }
 
 .trust-ticker {
-  padding: 8px 11px;
+  padding: 0 12px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   gap: 8px;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(196, 146, 110, 0.22);
-  min-height: 36px;
+  height: 38px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .ticker-dot {
@@ -555,9 +557,14 @@
 }
 
 .ticker-text {
+  flex: 1;
+  min-width: 0;
   font-size: 0.76rem;
   color: var(--text-secondary);
-  line-height: 1.4;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: opacity 0.28s ease;
 }
 
