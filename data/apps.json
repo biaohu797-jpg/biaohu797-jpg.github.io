@@ -12,6 +12,35 @@
   },
   "apps": [
     {
+      "id": "3ufpsync-ios",
+      "name": "3uFPSync",
+      "subtitle": "永久安装 LocalDevVPN · 内置本地回环与无线配对工具",
+      "version": "Latest",
+      "size": "IPA",
+      "iosMin": "iOS 16.0+",
+      "category": "签名工具",
+      "tags": [
+        "永久LocalDevVPN",
+        "内置回环",
+        "官方开源"
+      ],
+      "warning": "注意：安装时必须连接 Wi-Fi 并开启「内置回环」；仅支持内置 LocalDevVPN 及兼容的 c1f2 加密 IPA，不支持已砸壳/解密的普通 IPA；切勿把 Apple ID 密码填入源凭证。",
+      "icon": "./assets/icons/3ufpsync.png",
+      "accent": [
+        "#2563eb",
+        "#0ea5e9"
+      ],
+      "description": "移植自上游 3uFPSync 项目的 iOS 本机工具，可在手机上永久性安装 LocalDevVPN，并内置本地回环隧道（无需依赖外部 VPN App 即可连接本机服务）。\n\n【核心功能】\n• 一键永久安装 LocalDevVPN：已内置处理好的 LocalDevVPN 安装包，已安装时自动跳过不重复装；\n• 无线配对与内置回环：支持无线配对（iOS 27 可手机端直接配对，配对码显示在 App 与灵动岛）或导入电脑配对文件；\n• 批量安装加密 IPA：支持多选导入并安装 3uTools 下载的 c1f2 加密 IPA（兼容从文件 App、QQ 等通过「打开方式」导入）。\n\n【重要注意事项】\n1. 安装过程必须连接 Wi-Fi，并在「安装」页确认「内置回环」（或外部回环）处于已连接状态；\n2. 适用范围：仅能安装内置 LocalDevVPN、兼容标准布局的 3u c1f2 加密 IPA，或在「设置 → 源凭证」填入对应账号 32 位十六进制 FairPlay 原始凭证的原包；\n3. 不能安装：已经砸壳解密（无 SC_Info/*.sinf）的普通 IPA、未提供源凭证的个人 App Store 原包，以及与当前系统不兼容的老版本应用；\n4. 安全与兼容：上游仅完整实测过 LocalDevVPN 样本，其余 3u 加密包不保证 100% 成功；源凭证不是 Apple ID 密码且仅存于本机 Keychain，请务必谨慎核验来源。",
+      "changelog": "默认采用 aid 授权服务完成设备同步（3uTools 授权接口不可用时自动避开），支持多语言与批量导入安装。",
+      "githubUrl": "https://github.com/soci-art/3uFPSync-iOS",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-21",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 128
+    },
+    {
       "id": "trollinstallerx",
       "name": "TrollInstallerX 巨魔安装器",
       "subtitle": "官方通用 TrollStore 一键安装器 · 支持 iOS 14.0 - 16.6.1",
