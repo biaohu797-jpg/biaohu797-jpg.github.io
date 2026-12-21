@@ -12,6 +12,35 @@
   },
   "apps": [
     {
+      "id": "trolldecrypt",
+      "name": "TrollDecrypt 巨魔砸壳",
+      "subtitle": "仅限巨魔安装 · 本机一键解密提取已安装 App 为未加密 IPA",
+      "version": "1.2.4",
+      "size": "3.3 MB",
+      "iosMin": "iOS 14-17",
+      "category": "系统实用",
+      "tags": [
+        "仅限巨魔",
+        "一键砸壳",
+        "官方开源"
+      ],
+      "warning": "❗重要声明：本工具必须使用巨魔 TrollStore 安装（下载 Releases 中的 TrollDecrypt.tipa 导入巨魔），普通自签、SideStore 或企业证书无法授予无沙盒与 task_for_pid 权限，无法运行！砸壳产物请仅用于个人备份与学习研究。",
+      "icon": "./assets/icons/trolldecrypt.png",
+      "accent": [
+        "#24c1c1",
+        "#0ea5e9"
+      ],
+      "description": "由 donato-fiore 开源维护的 iOS 巨魔专用本机应用砸壳（解密）工具，内置原生简体中文界面，无需电脑即可直接将手机上已安装的 App Store 加密应用提取为未加密 IPA。\n\n【核心功能】\n• 完整砸壳与二进制提取：支持一键提取「完整 IPA（含应用内 Frameworks 框架同步解密）」或「仅主二进制文件」；\n• 快速检索与手动指定：支持在已安装应用列表中直接搜索，也支持手动输入 Bundle Identifier 指定目标应用；\n• 内置已解密文件管理：统一查看已解密 IPA 与二进制文件，支持一键分享导出、直接跳转「文件」App 或 Filza 查看与清理，并提供多套替代应用图标。\n\n【必读安装声明】\n1. 必须通过巨魔 TrollStore 安装：本工具依赖无沙盒、AppBundles 访问与 task_for_pid 等系统级权限，请前往 GitHub Releases 下载 TrollDecrypt.tipa 并分享至巨魔安装（越狱设备亦可选用 .deb 包）；\n2. 普通免费 Apple ID 自签、SideStore 或企业证书签名均无法使用本工具；\n3. 砸壳生成的未加密 IPA 仅供个人备份、本地多开调试或学习研究，请勿违法传播或用于商业用途。",
+      "changelog": "v1.2.4：更新权限配置修复分享菜单导出闪退问题（#25）；v1.2.3 修复应用内 Frameworks 未解密问题。",
+      "githubUrl": "https://github.com/donato-fiore/TrollDecrypt/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-21",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 182
+    },
+    {
       "id": "modmyipa",
       "name": "ModMyIPA 应用多开修改器",
       "subtitle": "本机修改 IPA 名称、包名与 Bundle ID · 实现同应用多开",
