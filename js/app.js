@@ -684,6 +684,14 @@
     return { url, anonKey, enabled: Boolean(url && anonKey) };
   }
 
+  function buildSupabaseHeaders(anonKey, extra) {
+    const headers = Object.assign({ apikey: anonKey }, extra || {});
+    if (anonKey && anonKey.startsWith("eyJ")) {
+      headers.Authorization = `Bearer ${anonKey}`;
+    }
+    return headers;
+  }
+
   function formatRelativeTime(isoStr) {
     if (!isoStr) return "";
     const ts = Date.parse(isoStr);
@@ -779,11 +787,7 @@
     try {
       const endpoint = `${sb.url}/rest/v1/guestbook_messages?select=id,category,nickname,message,owner_reply,created_at&is_hidden=eq.false&order=created_at.desc&limit=50`;
       const res = await fetch(endpoint, {
-        headers: {
-          apikey: sb.anonKey,
-          Authorization: `Bearer ${sb.anonKey}`,
-          Accept: "application/json"
-        }
+        headers: buildSupabaseHeaders(sb.anonKey, { Accept: "application/json" })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rows = await res.json();
@@ -844,12 +848,10 @@
       try {
         const res = await fetch(`${sb.url}/rest/v1/guestbook_messages`, {
           method: "POST",
-          headers: {
-            apikey: sb.anonKey,
-            Authorization: `Bearer ${sb.anonKey}`,
+          headers: buildSupabaseHeaders(sb.anonKey, {
             "Content-Type": "application/json",
             Prefer: "return=representation"
-          },
+          }),
           body: JSON.stringify({
             category: type,
             nickname: nickname.slice(0, 32),
