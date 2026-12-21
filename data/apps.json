@@ -12,6 +12,35 @@
   },
   "apps": [
     {
+      "id": "modmyipa",
+      "name": "ModMyIPA 应用多开修改器",
+      "subtitle": "本机修改 IPA 名称、包名与 Bundle ID · 实现同应用多开",
+      "version": "1.0.2",
+      "size": "2.33 MB",
+      "iosMin": "iOS 14.0+",
+      "category": "签名工具",
+      "tags": [
+        "IPA修改",
+        "应用多开",
+        "官方开源"
+      ],
+      "warning": "v1.0.2 已支持巨魔 TrollStore 及 AltStore / AppSync Unified 安装（作者提示轻松签 Esign 安装本工具可能异常）；仅支持修改未加密（已砸壳）IPA，且部分强校验 Bundle ID 的应用多开后可能闪退。",
+      "icon": "./assets/icons/modmyipa.png",
+      "accent": [
+        "#0284c7",
+        "#4f46e5"
+      ],
+      "description": "由 powenn 开源的轻量级 iOS 本机 IPA 修改与多开打包工具，无需电脑即可直接在手机上解包、修改信息并重新打包生成新 IPA，从而在同一台设备上同时安装多个相同应用。\n\n【核心功能】\n• 自定义应用信息：支持修改应用显示名称（CFBundleName）、.app 包目录与可执行名（CFBundleExecutable）以及 Bundle ID（CFBundleIdentifier）；\n• 重打包与一键导出：修改后自动重新压缩为新 IPA，可直接通过系统分享菜单发送至 TrollStore、自签工具或文件 App；\n• 本地文件管理：内置输出包列表管理（PackageList），支持一键清理临时目录（tmp）与输出目录（output）释放空间。\n\n【使用说明与注意事项】\n1. 仅适用于未加密（已砸壳）的 IPA 安装包；重打包生成的新 IPA 需通过巨魔 TrollStore 或自签工具签名安装；\n2. v1.0.2 已修复巨魔环境下的文件导入问题，推荐通过 TrollStore 或 AltStore 安装本工具（轻松签 Esign 可能存在兼容问题）；\n3. 修改 Bundle ID 后，部分依赖原 Bundle ID 校验或钥匙串组的应用可能出现异常或闪退，请勿登录重要主力账号测试。",
+      "changelog": "v1.0.2：修复巨魔 TrollStore 环境下文件导入异常问题，现可直接在巨魔及 AltStore 等侧载环境稳定使用。",
+      "githubUrl": "https://github.com/powenn/ModMyIPA/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-21",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 116
+    },
+    {
       "id": "3ufpsync-ios",
       "name": "3uFPSync",
       "subtitle": "永久安装 LocalDevVPN · 内置本地回环与无线配对工具",
