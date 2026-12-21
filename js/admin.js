@@ -70,6 +70,8 @@
     setFooterNote: document.getElementById("setFooterNote"),
     setContactEmail: document.getElementById("setContactEmail"),
     setWeb3FormsKey: document.getElementById("setWeb3FormsKey"),
+    setSupabaseUrl: document.getElementById("setSupabaseUrl"),
+    setSupabaseAnonKey: document.getElementById("setSupabaseAnonKey"),
     setAnnounceVersion: document.getElementById("setAnnounceVersion"),
     setAnnounceText: document.getElementById("setAnnounceText"),
     setBaseVisits: document.getElementById("setBaseVisits"),
@@ -365,6 +367,8 @@
     if (dom.setFooterNote) dom.setFooterNote.value = state.data.site.footerNote || "";
     if (dom.setContactEmail) dom.setContactEmail.value = state.data.site.contactEmail || "";
     if (dom.setWeb3FormsKey) dom.setWeb3FormsKey.value = state.data.site.guestbookWeb3FormsKey || "";
+    if (dom.setSupabaseUrl) dom.setSupabaseUrl.value = state.data.site.supabaseUrl || "";
+    if (dom.setSupabaseAnonKey) dom.setSupabaseAnonKey.value = state.data.site.supabaseAnonKey || "";
     if (dom.setAnnounceVersion) dom.setAnnounceVersion.value = state.data.site.announcementVersion || "v2.0";
     if (dom.setAnnounceText) dom.setAnnounceText.value = state.data.site.announcementText || "";
     dom.setBaseVisits.value = String(Number(state.data.site.baseVisits) || 0);
@@ -832,6 +836,8 @@
         footerNote: dom.setFooterNote ? dom.setFooterNote.value.trim() : "",
         contactEmail: dom.setContactEmail ? dom.setContactEmail.value.trim() : "",
         guestbookWeb3FormsKey: dom.setWeb3FormsKey ? dom.setWeb3FormsKey.value.trim() : "",
+        supabaseUrl: dom.setSupabaseUrl ? dom.setSupabaseUrl.value.trim().replace(/\/+$/, "") : "",
+        supabaseAnonKey: dom.setSupabaseAnonKey ? dom.setSupabaseAnonKey.value.trim() : "",
         announcementVersion: dom.setAnnounceVersion ? dom.setAnnounceVersion.value.trim() : "v2.0",
         announcementText: dom.setAnnounceText ? dom.setAnnounceText.value.trim() : "",
         baseVisits: Math.max(0, Number(dom.setBaseVisits.value) || 0)

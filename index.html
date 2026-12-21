@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/tokens.css?v=3.2" />
-  <link rel="stylesheet" href="./css/style.css?v=3.2" />
+  <link rel="stylesheet" href="./css/style.css?v=3.3" />
 </head>
 <body>
   <!-- Warm Sunlit Watercolor-Aurora Backdrop -->
@@ -302,6 +302,8 @@
         <span aria-hidden="true">·</span>
         <button id="footerGuestbookBtn" type="button" class="footer-link-btn">留言许愿</button>
         <span aria-hidden="true">·</span>
+        <button id="footerEmailBtn" type="button" class="footer-link-btn" title="点击复制站长 QQ 邮箱">联系站长 412616516@qq.com</button>
+        <span aria-hidden="true">·</span>
         <a href="./legal.html" class="footer-legal-highlight">版权与侵权下架</a>
         <span aria-hidden="true">·</span>
         <a href="./admin.html" class="admin-entry" title="仅管理员登录维护">
@@ -538,11 +540,14 @@
   </div>
 
   <!-- ======================================================================
-       MODAL 3: Guestbook / Wishboard / Copyright Feedback
+       MODAL 3: Public Guestbook Wall & QQ Email Contact
        ====================================================================== -->
   <div id="guestbookModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="guestbookTitle" hidden>
     <div class="modal-backdrop" data-close-guestbook="true"></div>
-    <article class="modal-sheet modal-sheet--compact liquid-surface" role="document">
+    <article class="modal-sheet modal-sheet--guestbook liquid-surface" role="document">
+      <div class="sheet-handle-wrap" data-close-guestbook="true" aria-hidden="true">
+        <span class="sheet-handle"></span>
+      </div>
       <div class="modal-header">
         <div class="modal-badge-svg" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -550,8 +555,8 @@
           </svg>
         </div>
         <div class="modal-title-block">
-          <h2 id="guestbookTitle" class="modal-app-name">留言板与许愿墙</h2>
-          <p class="modal-app-subtitle">免登录提交 · 留言仅站长可见，不会公开暴露隐私</p>
+          <h2 id="guestbookTitle" class="modal-app-name">公开留言板与许愿墙</h2>
+          <p class="modal-app-subtitle">公开实时留言墙 · 免登录发言 · 亦支持 QQ 邮箱直联站长</p>
         </div>
         <button id="closeGuestbookBtn" type="button" class="modal-close-btn" aria-label="关闭留言板">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -560,38 +565,63 @@
         </button>
       </div>
 
-      <form id="guestbookForm" class="modal-body guestbook-form">
-        <div class="gb-type-row" role="radiogroup" aria-label="留言分类">
-          <button type="button" class="gb-type-pill is-active" data-gb-type="许愿上架">许愿上架</button>
-          <button type="button" class="gb-type-pill" data-gb-type="链接失效">链接失效</button>
-          <button type="button" class="gb-type-pill" data-gb-type="使用建议">使用建议</button>
-          <button type="button" class="gb-type-pill gb-type-pill--legal" data-gb-type="版权 / 侵权联系">版权 / 侵权联系</button>
+      <div class="modal-body gb-modal-body">
+        <div id="gbEmailBar" class="gb-email-bar">
+          <div class="gb-email-info">
+            <span class="gb-email-label">站长 QQ 邮箱（侵权 / 反馈 / 私信）</span>
+            <strong id="gbEmailText" class="gb-email-val mono">412616516@qq.com</strong>
+          </div>
+          <div class="gb-email-actions">
+            <button id="gbCopyEmailBtn" type="button" class="gb-mini-btn">复制</button>
+            <a id="gbMailtoLink" href="mailto:412616516@qq.com" class="gb-mini-btn gb-mini-btn--accent">发邮件</a>
+          </div>
         </div>
 
-        <div class="gb-row-2">
+        <form id="guestbookForm" class="guestbook-form">
+          <div class="gb-type-row" role="radiogroup" aria-label="留言分类">
+            <button type="button" class="gb-type-pill is-active" data-gb-type="许愿上架">许愿上架</button>
+            <button type="button" class="gb-type-pill" data-gb-type="链接失效">链接失效</button>
+            <button type="button" class="gb-type-pill" data-gb-type="使用建议">使用建议</button>
+            <button type="button" class="gb-type-pill" data-gb-type="交流反馈">交流反馈</button>
+            <button type="button" class="gb-type-pill gb-type-pill--legal" data-gb-type="版权 / 侵权联系">版权 / 侵权联系</button>
+          </div>
+
           <label class="gb-field">
             <span>昵称（选填）</span>
-            <input id="gbName" type="text" maxlength="32" placeholder="匿名访客" />
+            <input id="gbName" type="text" maxlength="32" placeholder="昵称（选填，默认匿名访客）" />
           </label>
+
           <label class="gb-field">
-            <span>回邮 / 联系方式（选填）</span>
-            <input id="gbContact" type="text" maxlength="64" placeholder="方便回复进度" />
+            <div class="gb-label-head">
+              <span>公开留言内容 *</span>
+              <span id="gbCharCount" class="mono">0 / 300</span>
+            </div>
+            <textarea id="gbMessage" rows="3" maxlength="300" required placeholder="例如：许愿某款开源 IPA、反馈网盘提取码失效，或交流侧载经验..."></textarea>
           </label>
-        </div>
 
-        <label class="gb-field">
-          <div class="gb-label-head">
-            <span>留言内容 *</span>
-            <span id="gbCharCount" class="mono">0 / 300</span>
+          <div class="gb-actions">
+            <button id="gbSubmitBtn" type="submit" class="dl-channel-btn is-primary" style="width:100%;">发布公开留言</button>
           </div>
-          <textarea id="gbMessage" rows="4" maxlength="300" required placeholder="例如：许愿某款开源 IPA、反馈网盘提取码失效，或提交版权侵权下架说明..."></textarea>
-        </label>
+          <p id="gbModeHint" class="gb-hint"></p>
+        </form>
 
-        <div class="gb-actions">
-          <button id="gbSubmitBtn" type="submit" class="dl-channel-btn is-primary" style="width:100%;">提交留言给站长</button>
-        </div>
-        <p id="gbModeHint" class="gb-hint"></p>
-      </form>
+        <section id="gbWallSection" class="gb-wall-section" aria-label="公开留言列表">
+          <div class="gb-wall-head">
+            <h3>公开留言（<span id="gbCount">0</span>）</h3>
+            <button id="gbRefreshBtn" type="button" class="gb-mini-btn">刷新</button>
+          </div>
+
+          <div id="gbFilterRow" class="gb-filter-row" role="tablist" aria-label="筛选留言分类">
+            <button type="button" class="gb-filter-pill is-active" data-gb-filter="全部">全部</button>
+            <button type="button" class="gb-filter-pill" data-gb-filter="许愿上架">许愿上架</button>
+            <button type="button" class="gb-filter-pill" data-gb-filter="链接失效">链接失效</button>
+            <button type="button" class="gb-filter-pill" data-gb-filter="使用建议">使用建议</button>
+            <button type="button" class="gb-filter-pill" data-gb-filter="交流反馈">交流反馈</button>
+          </div>
+
+          <div id="gbList" class="gb-list"></div>
+        </section>
+      </div>
     </article>
   </div>
 
@@ -600,6 +630,6 @@
 
   <script defer src="./js/config.js?v=3.1"></script>
   <script defer src="./js/analytics.js?v=3.1"></script>
-  <script defer src="./js/app.js?v=3.2"></script>
+  <script defer src="./js/app.js?v=3.3"></script>
 </body>
 </html>

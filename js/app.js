@@ -13,7 +13,7 @@
       tagline: "iOS 侧载分享",
       notice: "本站收录的 IPA 均整理自开源社区与网络搬运分享，仅供学习与技术交流。安装前请自行甄别来源安全，重要账号请谨慎登录。",
       footerNote: "本站仅作 iOS 侧载技术交流与网盘索引，所有资源均来源于网络，请于下载后 24 小时内删除，如涉侵权请联系删除。",
-      contactEmail: "admin@example.com",
+      contactEmail: "412616516@qq.com",
       announcementVersion: "v2.0",
       announcementText: "1. 本站为个人非营利公益性质的 iOS 侧载索引站，免费开放，严禁倒卖。\n2. 站内资源均整理自开源社区与公开网盘，请自行甄别安全并勿登录重要账号。\n3. 如涉及版权侵权，请点击页脚「版权与侵权下架」联系站长，24 小时内删除。",
       baseVisits: 1280
@@ -32,6 +32,10 @@
     query: "",
     activeAppId: null,
     guestbookType: "许愿上架",
+    guestbookFilter: "全部",
+    guestbookMessages: [],
+    guestbookLoaded: false,
+    guestbookLoading: false,
     tickerPaused: false
   };
 
@@ -53,6 +57,7 @@
     mobGuestbookBtn: document.getElementById("mobGuestbookBtn"),
 
     footerGuestbookBtn: document.getElementById("footerGuestbookBtn"),
+    footerEmailBtn: document.getElementById("footerEmailBtn"),
     openAnnounceBtn: document.getElementById("openAnnounceBtn"),
     noticeText: document.getElementById("noticeText"),
     footerNote: document.getElementById("footerNote"),
@@ -122,11 +127,17 @@
     guestbookForm: document.getElementById("guestbookForm"),
     gbTypeBtns: Array.from(document.querySelectorAll(".gb-type-pill")),
     gbName: document.getElementById("gbName"),
-    gbContact: document.getElementById("gbContact"),
     gbMessage: document.getElementById("gbMessage"),
     gbCharCount: document.getElementById("gbCharCount"),
     gbSubmitBtn: document.getElementById("gbSubmitBtn"),
     gbModeHint: document.getElementById("gbModeHint"),
+    gbEmailText: document.getElementById("gbEmailText"),
+    gbCopyEmailBtn: document.getElementById("gbCopyEmailBtn"),
+    gbMailtoLink: document.getElementById("gbMailtoLink"),
+    gbCount: document.getElementById("gbCount"),
+    gbRefreshBtn: document.getElementById("gbRefreshBtn"),
+    gbFilterRow: document.getElementById("gbFilterRow"),
+    gbList: document.getElementById("gbList"),
 
     toastContainer: document.getElementById("toastContainer")
   };
@@ -336,6 +347,12 @@
     if (dom.footerNote && state.site.footerNote && state.site.footerNote.trim()) {
       dom.footerNote.textContent = state.site.footerNote.trim();
     }
+    const contactEmail = getContactEmail();
+    if (dom.footerEmailBtn) {
+      dom.footerEmailBtn.textContent = `联系站长 ${contactEmail}`;
+    }
+    if (dom.gbEmailText) dom.gbEmailText.textContent = contactEmail;
+    if (dom.gbMailtoLink) dom.gbMailtoLink.href = `mailto:${encodeURIComponent(contactEmail)}`;
     if (dom.topVisits) {
       dom.topVisits.textContent = analytics.formatNumber(state.site.baseVisits || 0);
     }
@@ -654,6 +671,132 @@
     setTimeout(openAnnounceModal, 420);
   }
 
+  const GB_COOLDOWN_KEY = "ipahub_gb_last_post_at";
+  const GB_COOLDOWN_MS = 30 * 1000;
+
+  function getContactEmail() {
+    return ((state.site && state.site.contactEmail) || "412616516@qq.com").trim();
+  }
+
+  function getSupabaseConfig() {
+    const url = ((state.site && state.site.supabaseUrl) || (config.supabase && config.supabase.url) || "").trim().replace(/\/+$/, "");
+    const anonKey = ((state.site && state.site.supabaseAnonKey) || (config.supabase && config.supabase.anonKey) || "").trim();
+    return { url, anonKey, enabled: Boolean(url && anonKey) };
+  }
+
+  function formatRelativeTime(isoStr) {
+    if (!isoStr) return "";
+    const ts = Date.parse(isoStr);
+    if (Number.isNaN(ts)) return "";
+    const diff = Date.now() - ts;
+    if (diff < 60 * 1000) return "刚刚";
+    if (diff < 60 * 60 * 1000) return `${Math.floor(diff / 60000)} 分钟前`;
+    if (diff < 24 * 60 * 60 * 1000) return `${Math.floor(diff / 3600000)} 小时前`;
+    if (diff < 7 * 24 * 60 * 60 * 1000) return `${Math.floor(diff / 86400000)} 天前`;
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function updateGuestbookHint() {
+    const sb = getSupabaseConfig();
+    const hasKey = Boolean((state.site.guestbookWeb3FormsKey || "").trim());
+    const email = getContactEmail();
+    const isLegal = state.guestbookType === "版权 / 侵权联系";
+    if (sb.enabled) {
+      dom.gbSubmitBtn.textContent = "发布公开留言";
+      dom.gbModeHint.textContent = isLegal
+        ? `版权侵权证明或隐私联系，建议直接发邮件至 ${email}（24 小时内核实处理）。`
+        : "已启用公开实时留言墙：提交后立即展示在下方列表，请勿在公开内容中填写手机号或密码。";
+    } else if (hasKey) {
+      dom.gbSubmitBtn.textContent = "提交留言给站长";
+      dom.gbModeHint.textContent = `公开留言墙待接入 Supabase；当前提交将静默发至 ${email}。`;
+    } else {
+      dom.gbSubmitBtn.textContent = "复制并发送邮件";
+      dom.gbModeHint.textContent = `公开留言墙待接入 Supabase；当前提交将自动复制内容并唤起邮件发至 ${email}。`;
+    }
+  }
+
+  function renderPublicGuestbook(errorMsg) {
+    if (!dom.gbList) return;
+    const sb = getSupabaseConfig();
+    const email = getContactEmail();
+    if (!sb.enabled) {
+      if (dom.gbCount) dom.gbCount.textContent = "0";
+      dom.gbList.innerHTML = `<div class="gb-empty-box">公开实时留言墙正在等待站长接入云端数据库（Supabase）。<br/>如需许愿软件、反馈失效链接或侵权下架，请直接联系 QQ 邮箱：<strong>${escapeHtml(email)}</strong></div>`;
+      return;
+    }
+    if (state.guestbookLoading) {
+      dom.gbList.innerHTML = `<div class="gb-empty-box">正在加载最新公开留言...</div>`;
+      return;
+    }
+    if (errorMsg) {
+      dom.gbList.innerHTML = `<div class="gb-empty-box">加载失败：${escapeHtml(errorMsg)}<br/>请稍后点击「刷新」，或直接发邮件至 <strong>${escapeHtml(email)}</strong></div>`;
+      return;
+    }
+    const all = state.guestbookMessages || [];
+    const filtered = state.guestbookFilter === "全部"
+      ? all
+      : all.filter((item) => item.category === state.guestbookFilter);
+    if (dom.gbCount) dom.gbCount.textContent = String(all.length);
+    if (filtered.length === 0) {
+      dom.gbList.innerHTML = `<div class="gb-empty-box">暂无该分类下的公开留言，欢迎成为第一位发言的朋友！</div>`;
+      return;
+    }
+    dom.gbList.innerHTML = filtered.map((item) => {
+      const nick = escapeHtml(item.nickname || "匿名访客");
+      const cat = escapeHtml(item.category || "交流反馈");
+      const catCls = item.category === "版权 / 侵权联系" ? "gb-item-cat gb-item-cat--legal" : "gb-item-cat";
+      const timeStr = escapeHtml(formatRelativeTime(item.created_at));
+      const body = escapeHtml(item.message || "");
+      const replyHtml = item.owner_reply && String(item.owner_reply).trim()
+        ? `<div class="gb-owner-reply"><strong>站长回复：</strong>${escapeHtml(item.owner_reply)}</div>`
+        : "";
+      return `<article class="gb-item">
+        <div class="gb-item-head">
+          <span class="gb-item-nick">${nick}</span>
+          <span class="${catCls}">${cat}</span>
+          <span class="gb-item-time mono">${timeStr}</span>
+        </div>
+        <p class="gb-item-body">${body}</p>
+        ${replyHtml}
+      </article>`;
+    }).join("");
+  }
+
+  async function fetchPublicGuestbook(force) {
+    const sb = getSupabaseConfig();
+    if (!sb.enabled) {
+      renderPublicGuestbook();
+      return;
+    }
+    if (state.guestbookLoading) return;
+    if (state.guestbookLoaded && !force) {
+      renderPublicGuestbook();
+      return;
+    }
+    state.guestbookLoading = true;
+    renderPublicGuestbook();
+    try {
+      const endpoint = `${sb.url}/rest/v1/guestbook_messages?select=id,category,nickname,message,owner_reply,created_at&is_hidden=eq.false&order=created_at.desc&limit=50`;
+      const res = await fetch(endpoint, {
+        headers: {
+          apikey: sb.anonKey,
+          Authorization: `Bearer ${sb.anonKey}`,
+          Accept: "application/json"
+        }
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const rows = await res.json();
+      state.guestbookMessages = Array.isArray(rows) ? rows : [];
+      state.guestbookLoaded = true;
+      state.guestbookLoading = false;
+      renderPublicGuestbook();
+    } catch (err) {
+      state.guestbookLoading = false;
+      renderPublicGuestbook(err.message || "网络异常");
+    }
+  }
+
   function openGuestbookModal(defaultType, prefillText) {
     if (defaultType) {
       state.guestbookType = defaultType;
@@ -663,12 +806,12 @@
       dom.gbMessage.value = prefillText;
       dom.gbCharCount.textContent = `${prefillText.length} / 300`;
     }
-    const hasKey = Boolean((state.site.guestbookWeb3FormsKey || "").trim());
-    const email = (state.site.contactEmail || "admin@example.com").trim();
-    dom.gbModeHint.textContent = hasKey
-      ? "已启用在线直投通道：提交后将静默发送至站长收件箱，无需登录。"
-      : `提交后将自动复制留言内容并唤起邮件发至 ${email}（站长亦可在后台填入免费 Web3Forms Key 开启静默直投）。`;
+    const email = getContactEmail();
+    if (dom.gbEmailText) dom.gbEmailText.textContent = email;
+    if (dom.gbMailtoLink) dom.gbMailtoLink.href = `mailto:${encodeURIComponent(email)}`;
+    updateGuestbookHint();
     openModalEl(dom.guestbookModal);
+    fetchPublicGuestbook(false);
   }
 
   async function handleGuestbookSubmit(e) {
@@ -678,11 +821,74 @@
       showToast("请先填写留言内容", "error");
       return;
     }
+    if (msg.length < 2) {
+      showToast("留言内容请至少输入 2 个字符", "error");
+      return;
+    }
     const nickname = dom.gbName.value.trim() || "匿名访客";
-    const contact = dom.gbContact.value.trim() || "未填写";
     const type = state.guestbookType;
-    const key = (state.site.guestbookWeb3FormsKey || "").trim();
+    const sb = getSupabaseConfig();
 
+    if (sb.enabled) {
+      try {
+        const last = Number(localStorage.getItem(GB_COOLDOWN_KEY) || 0);
+        const remain = Math.ceil((last + GB_COOLDOWN_MS - Date.now()) / 1000);
+        if (remain > 0) {
+          showToast(`发言太快啦，请 ${remain} 秒后再试`, "error");
+          return;
+        }
+      } catch (_) {}
+
+      dom.gbSubmitBtn.disabled = true;
+      dom.gbSubmitBtn.textContent = "正在发布...";
+      try {
+        const res = await fetch(`${sb.url}/rest/v1/guestbook_messages`, {
+          method: "POST",
+          headers: {
+            apikey: sb.anonKey,
+            Authorization: `Bearer ${sb.anonKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=representation"
+          },
+          body: JSON.stringify({
+            category: type,
+            nickname: nickname.slice(0, 32),
+            message: msg.slice(0, 300)
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => "");
+          throw new Error(errText ? `HTTP ${res.status}` : `提交失败 (${res.status})`);
+        }
+        const inserted = await res.json().catch(() => []);
+        const row = Array.isArray(inserted) && inserted[0]
+          ? inserted[0]
+          : { id: Date.now(), category: type, nickname, message: msg, owner_reply: null, created_at: new Date().toISOString() };
+        state.guestbookMessages = [row, ...(state.guestbookMessages || [])];
+        state.guestbookLoaded = true;
+        if (state.guestbookFilter !== "全部" && state.guestbookFilter !== type) {
+          state.guestbookFilter = "全部";
+          if (dom.gbFilterRow) {
+            dom.gbFilterRow.querySelectorAll(".gb-filter-pill").forEach((b) => {
+              b.classList.toggle("is-active", b.dataset.gbFilter === "全部");
+            });
+          }
+        }
+        renderPublicGuestbook();
+        try { localStorage.setItem(GB_COOLDOWN_KEY, String(Date.now())); } catch (_) {}
+        dom.guestbookForm.reset();
+        dom.gbCharCount.textContent = "0 / 300";
+        showToast("公开留言发布成功！", "success");
+      } catch (err) {
+        showToast(`发布失败：${err.message}，亦可发邮件至 ${getContactEmail()}`, "error");
+      } finally {
+        dom.gbSubmitBtn.disabled = false;
+        updateGuestbookHint();
+      }
+      return;
+    }
+
+    const key = (state.site.guestbookWeb3FormsKey || "").trim();
     if (key) {
       dom.gbSubmitBtn.disabled = true;
       dom.gbSubmitBtn.textContent = "正在发送...";
@@ -694,7 +900,7 @@
             access_key: key,
             subject: `[${state.site.title || "IPA Glass"}][${type}] 来自 ${nickname}`,
             from_name: nickname,
-            message: `分类：${type}\n昵称：${nickname}\n联系方式：${contact}\n\n留言内容：\n${msg}`
+            message: `分类：${type}\n昵称：${nickname}\n\n留言内容：\n${msg}`
           })
         });
         const data = await res.json();
@@ -707,15 +913,15 @@
         showToast(`直投失败：${err.message}，请改用邮件发送`, "error");
       } finally {
         dom.gbSubmitBtn.disabled = false;
-        dom.gbSubmitBtn.textContent = "提交留言给站长";
+        updateGuestbookHint();
       }
       return;
     }
 
-    const email = (state.site.contactEmail || "admin@example.com").trim();
-    const formatted = `【${type}】\n昵称：${nickname}\n联系方式：${contact}\n内容：${msg}`;
+    const email = getContactEmail();
+    const formatted = `【${type}】\n昵称：${nickname}\n内容：${msg}`;
     await copyToClipboard(formatted);
-    showToast("留言内容已复制，正在打开邮件客户端...", "success");
+    showToast(`留言已复制，正在打开邮件发至 ${email}`, "success");
     const mailto = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`[IPA站留言][${type}] ${nickname}`)}&body=${encodeURIComponent(formatted)}`;
     window.location.href = mailto;
     closeModalEl(dom.guestbookModal);
@@ -808,6 +1014,13 @@
       (b) => b && b.addEventListener("click", () => openGuestbookModal())
     );
     [dom.topAnnounceBtn, dom.openAnnounceBtn].forEach((b) => b && b.addEventListener("click", openAnnounceModal));
+    if (dom.footerEmailBtn) {
+      dom.footerEmailBtn.addEventListener("click", async () => {
+        const email = getContactEmail();
+        await copyToClipboard(email);
+        showToast(`已复制站长 QQ 邮箱：${email}`, "success");
+      });
+    }
 
     // Pause ticker on hover/focus (Accessibility rule)
     if (dom.heroTickerWrap) {
@@ -944,8 +1157,30 @@
       btn.addEventListener("click", () => {
         state.guestbookType = btn.dataset.gbType;
         dom.gbTypeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        updateGuestbookHint();
       });
     });
+    if (dom.gbCopyEmailBtn) {
+      dom.gbCopyEmailBtn.addEventListener("click", async () => {
+        const email = getContactEmail();
+        await copyToClipboard(email);
+        showToast(`已复制站长 QQ 邮箱：${email}`, "success");
+      });
+    }
+    if (dom.gbRefreshBtn) {
+      dom.gbRefreshBtn.addEventListener("click", () => fetchPublicGuestbook(true));
+    }
+    if (dom.gbFilterRow) {
+      dom.gbFilterRow.addEventListener("click", (e) => {
+        const btn = e.target.closest(".gb-filter-pill");
+        if (!btn) return;
+        state.guestbookFilter = btn.dataset.gbFilter || "全部";
+        dom.gbFilterRow.querySelectorAll(".gb-filter-pill").forEach((b) => {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderPublicGuestbook();
+      });
+    }
     dom.gbMessage.addEventListener("input", () => {
       dom.gbCharCount.textContent = `${dom.gbMessage.value.length} / 300`;
     });

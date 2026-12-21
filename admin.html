@@ -185,11 +185,21 @@
           <div class="form-row-2">
             <label class="field">
               <span>站长联系 / 侵权下架邮箱（同步显示在版权页与留言板）</span>
-              <input id="setContactEmail" type="email" placeholder="例如：yourname@qq.com" />
+              <input id="setContactEmail" type="email" placeholder="例如：412616516@qq.com" />
             </label>
             <label class="field">
               <span>留言板 Web3Forms Key（选填，留空则自动唤起邮件）</span>
               <input id="setWeb3FormsKey" type="text" placeholder="前往 web3forms.com 免费获取" />
+            </label>
+          </div>
+          <div class="form-row-2">
+            <label class="field">
+              <span>公开留言板 Supabase URL（选填，填入后启用实时公开墙）</span>
+              <input id="setSupabaseUrl" type="url" placeholder="https://xxxxxx.supabase.co" />
+            </label>
+            <label class="field">
+              <span>Supabase Anon Key（公开读取 / 发帖密钥）</span>
+              <input id="setSupabaseAnonKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." />
             </label>
           </div>
           <div class="form-row-2">
@@ -397,6 +407,6 @@
 
   <script defer src="./js/config.js?v=3.1"></script>
   <script defer src="./js/analytics.js?v=3.1"></script>
-  <script defer src="./js/admin.js?v=3.1"></script>
+  <script defer src="./js/admin.js?v=3.3"></script>
 </body>
 </html>
