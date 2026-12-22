@@ -14,6 +14,151 @@
   },
   "apps": [
     {
+      "id": "hiddify-app",
+      "name": "Hiddify 代理客户端",
+      "subtitle": "开源跨平台多协议代理工具 · 支持 VLESS / Trojan / Hysteria2 等",
+      "version": "6.1.1",
+      "size": "130 MB",
+      "iosMin": "iOS 15.5+",
+      "category": "极客效率",
+      "tags": [
+        "多协议代理",
+        "开源免费",
+        "官方开源"
+      ],
+      "warning": "仅提供开源客户端本体，不含任何节点或订阅服务；请遵守当地法律法规，仅用于合规网络调试与学习交流。",
+      "icon": "./assets/icons/hiddify.png",
+      "accent": [
+        "#2563eb",
+        "#7c3aed"
+      ],
+      "description": "基于 Sing-box 内核的开源跨平台多协议网络代理客户端（GitHub 34K+ Star），界面简洁直观、无广告无追踪，适合 iPhone / iPad 端日常配置与调试。\n\n【核心功能】\n• 全协议支持：兼容 VLESS、VMess、Trojan、Shadowsocks、Hysteria2、TUIC、WireGuard、SSH 等主流协议；\n• 智能分流与订阅管理：支持多订阅自动更新、规则分流、延迟测速与一键节点切换；\n• 隐私透明：完全开源（hiddify/hiddify-app），官方 Releases 直接提供 Hiddify-iOS.ipa 安装包，体积较大下载时请保持网络稳定。",
+      "changelog": "v6.1.1：同步上游 Sing-box 核心与连接稳定性优化，修复多项已知问题。",
+      "githubUrl": "https://github.com/hiddify/hiddify-app/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-22",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 168
+    },
+    {
+      "id": "shadowrocket",
+      "name": "Shadowrocket 小火箭",
+      "subtitle": "仅限巨魔安装，自签无效 · 经典 iOS 规则代理与抓包调试工具",
+      "version": "Latest",
+      "size": "IPA",
+      "iosMin": "iOS 14-17",
+      "category": "极客效率",
+      "tags": [
+        "仅限巨魔",
+        "自签无效",
+        "规则代理"
+      ],
+      "warning": "❗重要提醒：仅限巨魔 TrollStore 安装，普通自签（免费 Apple ID / 常规签名）无效！本软件仅为规则代理工具，不含任何节点，请遵守当地法律法规并仅用于合规网络调试。",
+      "icon": "./assets/icons/shadowrocket.png",
+      "accent": [
+        "#0ea5e9",
+        "#2563eb"
+      ],
+      "description": "iOS 平台知名度极高的轻量级规则代理与网络调试工具，俗称「小火箭」。支持捕获设备 HTTP / HTTPS / TCP / DNS 流量并按自定义规则灵活分流。\n\n【核心功能】\n• 强大规则分流：支持按域名、IP 段、GeoIP 等编写分流规则与模块重写；\n• 实时流量日志：内置请求记录与 DNS 查询日志，方便开发者抓包与排错；\n• 轻量省电：界面清爽易上手，支持订阅管理与快捷开关。\n\n【必读安装提醒】\n1. 仅限巨魔 TrollStore 安装：普通自签（包括免费 Apple ID、SideStore 或常规证书自签）均无法正常启用网络扩展功能；\n2. 仅作技术交流与网络调试，软件不含任何节点或服务，请于下载测试后 24 小时内删除并支持 App Store 正版。",
+      "changelog": "支持 TrollStore 巨魔永久安装，兼容 iOS 14.0 – 17.0（不含 16.7.x）巨魔环境。",
+      "githubUrl": "",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-22",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 265
+    },
+    {
+      "id": "pvz-hybrid",
+      "name": "植物大战僵尸杂交版",
+      "subtitle": "经典塔防同人高人气改版 · 创意杂交植物与全新关卡挑战",
+      "version": "杂交版",
+      "size": "IPA",
+      "iosMin": "iOS 14.0+",
+      "category": "游戏娱乐",
+      "tags": [
+        "塔防改版",
+        "经典同人",
+        "巨魔 / 自签"
+      ],
+      "warning": "民间同人移植版，建议优先使用巨魔 TrollStore 安装以免 7 天掉签导致存档丢失；后期同屏特效较多，老机型可能发热掉帧，请注意备份存档。",
+      "icon": "./assets/icons/pvz-hybrid.png",
+      "accent": [
+        "#16a34a",
+        "#eab308"
+      ],
+      "description": "由经典塔防游戏衍生的超高人气同人改版，将多种植物与僵尸特性创意融合（如豌豆向日葵、火炬坚果、豌豆加特林等），带来全新的策略布阵乐趣。\n\n【版本特点】\n• 触控移植体验：专为 iPhone / iPad 触屏操作适配，保留核心冒险与多类挑战玩法；\n• 脑洞杂交阵容：数十种创意杂交植物与特色僵尸，关卡节奏紧凑耐玩。\n\n【游玩与安装提示】\n1. 推荐通过巨魔 TrollStore 永久安装；若使用免费 Apple ID 自签，需留意 7 天有效期避免重装丢失存档；\n2. 后期僵尸与子弹特效密集时对性能有一定要求，部分老旧设备可能出现轻微发热或掉帧。",
+      "changelog": "iOS 触屏移植打包版，仅供个人怀旧与体验交流，请于 24 小时内删除。",
+      "githubUrl": "",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-22",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 328
+    },
+    {
+      "id": "global-refresh-pip",
+      "name": "全局高刷悬浮窗",
+      "subtitle": "隐藏画中画保活机制 · 辅助 ProMotion 机型解锁全局 120Hz 高刷",
+      "version": "1.1.2",
+      "size": "7.51 MB",
+      "iosMin": "iOS 15.0+",
+      "category": "系统实用",
+      "tags": [
+        "全局120Hz",
+        "隐藏画中画",
+        "官方开源"
+      ],
+      "warning": "仅支持硬件自带 ProMotion（120Hz）的 iPhone / iPad（如 13 Pro 及以上）；60Hz 屏幕或自身锁 60 帧的应用无法强制提升，长期开启会略微增加耗电。",
+      "icon": "./assets/icons/global-refresh.png",
+      "accent": [
+        "#0ea5e9",
+        "#14b8a6"
+      ],
+      "description": "开源工具 GlobalRefresh-PiP（Yoroin 维护），基于 iOS 系统画中画（PiP）保活与内容更新机制，帮助支持 ProMotion 的高刷设备突破部分 App 锁 80Hz 的限制，获得更丝滑的自适应 120Hz 刷新率体验（适配 iOS 15 – iOS 27）。\n\n【核心功能】\n• 0.1pt 完全隐藏：默认 VideoCall 方案支持一键以 0.1pt 启动隐藏悬浮窗，不影响正常视野与自动熄屏；\n• 画中画共存保护：其他 App 开启画中画时可继续同时运行，避免被挤掉或打断；\n• 帧率对比与调校：内置 80Hz / 120Hz 动画对比、自定义侧边吸附大小、兼容 PlayerLayer 备选方案及调试日志。",
+      "changelog": "v1.1.2：优化默认 VideoCall 方案在锁 60 帧游戏与 B 站弹幕场景的流畅度，增强画中画共存保护与自动熄屏体验。",
+      "githubUrl": "https://github.com/Yoroin/GlobalRefresh-PiP/releases",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-22",
+      "featured": true,
+      "visible": true,
+      "baseDownloads": 214
+    },
+    {
+      "id": "jufeng-camera",
+      "name": "飓风相机",
+      "subtitle": "实时电影感 LUT 调色拍摄 · 手动专业控制与实况图直出",
+      "version": "2.0.9",
+      "size": "93.9 MB",
+      "iosMin": "iOS 17.0+",
+      "category": "影音阅读",
+      "tags": [
+        "iOS 17+",
+        "电影感LUT",
+        "实时调色"
+      ],
+      "warning": "⚠️ 系统要求：必须 iOS 17.0 及以上系统方可使用，低版本系统无法安装或闪退；Apple Log 电影感特性需配合支持 Log 录制的 Pro 机型体验最佳。",
+      "icon": "./assets/icons/jufeng-camera.png",
+      "accent": [
+        "#f97316",
+        "#ef4444"
+      ],
+      "description": "面向创作者与手机摄影爱好者的电影感相机应用，支持在拍摄时实时套用专业影调 LUT，让日常记录直出电影级色彩质感。\n\n【核心功能】\n• 影调直出 + 实时预览：所见即所得，拍摄 Log 视频与照片时实时呈现电影感画面；\n• 专业手动控制：支持手动对焦、曝光补偿、白平衡等精细参数调节；\n• 实况图与快捷分享：支持 Live Photo 实况拍摄，调色完成后可直接生成动态视频分享至社交平台。\n\n【系统与安装提示】\n需运行在 iOS 17.0 及以上系统；仅作学习与临时体验交流，请于下载后 24 小时内删除并支持 App Store 正版。",
+      "changelog": "v2.0.9：优化实时影调渲染与多机型拍摄稳定性（要求 iOS 17.0+）。",
+      "githubUrl": "",
+      "quarkUrl": "",
+      "extractCode": "",
+      "updatedAt": "2026-12-22",
+      "featured": false,
+      "visible": true,
+      "baseDownloads": 152
+    },
+    {
       "id": "trolldecrypt",
       "name": "TrollDecrypt 巨魔砸壳",
       "subtitle": "仅限巨魔安装 · 本机一键解密提取已安装 App 为未加密 IPA",
